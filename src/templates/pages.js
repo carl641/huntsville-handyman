@@ -81,7 +81,7 @@ export function faqPage(ctx) {
   const title = `Handyman FAQ | ${config.city}, ${config.state} Quotes, Permits & Scheduling`;
   const description = `Answers about quotes, scheduling, what a handyman can and can’t do in Alabama, permits in ${config.city} and the areas ${config.name} serves.`;
   const all = faqs.flatMap((g) => g.items.map((i) => [i.q, i.a]));
-  if (config.credentials.length) all.push(['Are you insured?', `${config.credentials.join('. ')}.`]);
+  if (config.credentials.length) all.push(['What licenses and insurance do you carry?', `${config.credentials.join('. ')}.`]);
   const body = `<header class="phead phead--plain">
   <div class="wrap">
     ${P.crumbs(ctx, trail)}
@@ -95,7 +95,7 @@ export function faqPage(ctx) {
     <h2 class="sec__h" id="fg-${i}">${esc(g.h)}</h2>
     ${P.faqList(ctx, g.items.map((x) => [x.q, x.a]))}
   </section>`).join('\n  ')}
-  ${config.credentials.length ? `<section class="faqpage__group"><h2 class="sec__h">Credentials</h2>${P.faqList(ctx, [['Are you insured?', `${config.credentials.join('. ')}.`]])}</section>` : ''}
+  ${config.credentials.length ? `<section class="faqpage__group"><h2 class="sec__h">Credentials</h2>${P.faqList(ctx, [['What licenses and insurance do you carry?', `${config.credentials.join('. ')}.`]])}</section>` : ''}
   <p class="aside-note">Service-specific questions, such as how high to mount a TV or when to clean gutters, are answered on each <a href="${ctx.to('/services/')}">service page</a>.</p>
 </div>
 ${P.ctaBand(ctx, { title: 'Still wondering?', accent: 'Just ask.' })}`;

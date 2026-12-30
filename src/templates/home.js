@@ -32,7 +32,7 @@ function tour(ctx) {
       <p class="hero__hint"><span aria-hidden="true">↓</span> ${esc(home.hero.hint)}</p>
     </div>
     <div class="tour__fig">
-      ${P.houseFigure(ctx, { mode: 'tour', no: 1, caption: 'A typical Huntsville house, cut away. Drag to turn it.', extra: '<span class="hsv" aria-hidden="true"><i>H</i><i>S</i><i>V</i></span>' })}
+      ${P.houseFigure(ctx, { mode: 'tour', no: 1, caption: 'A typical Huntsville house, cut away to show the inside.', extra: '<span class="hsv" aria-hidden="true"><i>H</i><i>S</i><i>V</i></span>' })}
     </div>
     <div class="tour__list" id="services">
       <h2 class="tour__h"><span class="sh__no">01</span> ${services.length} jobs, one house</h2>

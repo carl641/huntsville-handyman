@@ -46,7 +46,7 @@ export default {
    * Leave these empty until they are true and you can show it. Nothing
    * is printed while they are empty.
    *   credentials: short lines, e.g. ['Insured: general liability']
-   *                → footer, About page and an "Are you insured?" FAQ
+   *                → footer, About page and a licenses-and-insurance FAQ
    *   reviews:     { rating: 4.9, count: 37, source: 'Google', url: 'https://…' }
    *                → one line of text linking to the reviews
    *   story:       paragraphs for a "Who we are" section on the About page,
