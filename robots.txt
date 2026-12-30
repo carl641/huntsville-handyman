@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carl641.github.io/huntsville-handyman/sitemap.xml

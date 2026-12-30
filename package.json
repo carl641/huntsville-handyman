@@ -1,0 +1,15 @@
+{
+  "name": "huntsville-handyman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website for a Huntsville, Alabama handyman business. No dependencies.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "check": "node build.js --check",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
