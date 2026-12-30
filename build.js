@@ -4,6 +4,7 @@
  *
  *   node build.js          build everything
  *   node build.js --check  build in memory and run the checks, write nothing
+ *   node build.js --check --all-on    the same, with every licensedWork switch on
  *
  * No dependencies. Needs Node 18 or newer.
  *
@@ -18,7 +19,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import config from './src/site.config.js';
-import { services, byKey, groups } from './src/content/services.js';
+import { isOn } from './src/content/when.js';
+import { services, byKey, groups, known } from './src/content/services.js';
 import areas from './src/content/areas.js';
 import guidesRaw from './src/content/guides.js';
 import calendar from './src/content/calendar.js';
@@ -34,7 +36,8 @@ import { guidePage, guidesIndex } from './src/templates/guide.js';
 import { aboutPage, faqPage, contactPage, notFoundPage } from './src/templates/pages.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const CHECK_ONLY = process.argv.includes('--check');
+const FORCED = process.argv.some((a) => a === '--all-on' || a === '--all-off');
+const CHECK_ONLY = FORCED || process.argv.includes('--check');       // a forced build is never written
 const MANIFEST = '.build-manifest.json';
 const problems = [];
 const warn = (msg) => problems.push(msg);
@@ -70,18 +73,27 @@ const site = {
 /* ── Check that content refers only to things that exist ────────────── */
 
 const areaSlugs = new Set(areas.map((a) => a.slug));
+// (a service that exists but is switched off is fine: templates leave it out)
 for (const s of services) {
-  for (const k of s.related) if (!byKey[k]) warn(`service "${s.key}": related "${k}" does not exist`);
+  if (!s.related.length) warn(`service "${s.key}": none of its related services is switched on`);
+}
+for (const [name, content] of Object.entries({ services, areas, guides: guidesRaw, faqs: faqsRaw, home, calendar })) {
+  for (const m of JSON.stringify(content).matchAll(/\]\(\/services\/([^/)]+)\//g)) {
+    if (!known.slugs.has(m[1])) warn(`${name}: link to /services/${m[1]}/, which is not a service`);
+  }
+}
+for (const c of home.conditions) {
+  for (const k of c.links) if (!known.keys.has(k)) warn(`home condition "${c.h}": service "${k}" does not exist`);
 }
 for (const a of areas) {
-  for (const [k] of a.jobs) if (!byKey[k]) warn(`area "${a.slug}": job "${k}" does not exist`);
+  for (const [k] of a.jobs) if (!known.keys.has(k)) warn(`area "${a.slug}": job "${k}" does not exist`);
   for (const n of a.nearby) if (!areaSlugs.has(n)) warn(`area "${a.slug}": nearby "${n}" does not exist`);
 }
 for (const g of guides) {
-  for (const k of g.related) if (!byKey[k]) warn(`guide "${g.slug}": related "${k}" does not exist`);
+  for (const k of g.related) if (!known.keys.has(k)) warn(`guide "${g.slug}": related "${k}" does not exist`);
 }
 for (const m of calendar) {
-  for (const [, k] of m.tasks) if (k && !byKey[k]) warn(`calendar ${m.name}: service "${k}" does not exist`);
+  for (const [, k] of m.tasks) if (k && !known.keys.has(k)) warn(`calendar ${m.name}: service "${k}" does not exist`);
 }
 
 /* ── Render ─────────────────────────────────────────────────────────── */
@@ -142,6 +154,19 @@ out.set('site.webmanifest', JSON.stringify({
 out.set('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="7" fill="#15191E"/><g transform="translate(4 3.4)" color="#EFE9DC">${mark().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>
 `);
 
+const notOffered = [
+  'new electrical wiring',
+  !isOn('fansAndLights') && 'ceiling fans and light fixtures',
+  !isOn('switchesAndOutlets') && 'switches and outlets',
+  'gas', 'water heaters', 'pipes and shut-off valves',
+  !isOn('plumbing') && 'toilet replacement and garbage disposals',
+  'HVAC', 'roofing',
+  isOn('locks') ? 'rekeying and lockouts' : 'locks and deadbolts',
+  !isOn('doorbellsAndCameras') && 'video doorbells and security cameras',
+  !byKey.gutters && 'gutter cleaning', !byKey.fence && 'fences', !byKey.deck && 'decks',
+  !byKey.yard && 'yard work', !byKey.junk && 'hauling', !byKey.moving && 'moving help',
+].filter(Boolean);
+
 out.set('llms.txt', `# ${config.name}
 
 > ${config.tagline}. A handyman business serving ${config.city}, Madison and ${config.county}, ${config.stateName}. Small repairs and odd jobs measured in hours, not weeks.
@@ -150,7 +175,7 @@ out.set('llms.txt', `# ${config.name}
 - Hours: ${hoursText}
 - Area: ${config.city}, Madison and ${config.county}, ${config.state}
 - Contact is by phone${config.textable ? ' or text message' : ''} only.
-- Not offered: electrical wiring, gas, water heaters, HVAC, roofing, locksmithing, moving transport, or projects over Alabama's $10,000 home-builder threshold.
+- Not offered: ${notOffered.join(', ')}, or projects over Alabama's $10,000 home-builder threshold.
 
 ## Services
 

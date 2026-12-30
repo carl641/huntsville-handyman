@@ -28,7 +28,7 @@ export function business(site, full = false) {
     '@type': 'HomeAndConstructionBusiness',
     '@id': ids(site).business,
     name: c.name,
-    description: `Handyman services for homes in ${c.city}, Madison and ${c.county}, ${c.stateName}: small repairs, odd jobs, hauling and seasonal upkeep.`,
+    description: `Handyman services for homes in ${c.city}, Madison and ${c.county}, ${c.stateName}: small repairs, installs, odd jobs and whole to-do lists.`,
     url: `${c.siteUrl}/`,
     telephone: c.phone.e164,
     image: `${c.siteUrl}/assets/img/og.jpg`,

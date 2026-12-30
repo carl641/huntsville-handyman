@@ -38,17 +38,17 @@ export default [
       { calendar: true },
 
       { h: 'Spring: wait for the pollen, then wash' },
-      { p: 'The instinct in March is to get outside and clean everything. Hold off for a few weeks. A house washed on the first warm Saturday will be yellow again by the next one. Use the wait for jobs that pollen cannot undo: push on the fence posts, look over the deck, change the HVAC filter, and watch where each downspout sends its water.' },
-      { p: 'By late April or early May the worst is down, and the best outdoor window of the year opens. It is dry enough for stain to cure, cool enough for it to soak in, and still ahead of the summer algae. [Pressure washing](/services/pressure-washing/), [deck sealing](/services/deck-repair/) and exterior caulk all belong here. A washed deck needs two or three sunny days to dry before stain goes on, so plan around the forecast.' },
+      { p: 'The instinct in March is to get outside and clean everything. Hold off for a few weeks. A house washed on the first warm Saturday will be yellow again by the next one. Use the wait for jobs that pollen cannot undo: push on the fence posts, look over the deck, clear the [dryer vent](/services/dryer-vent-cleaning/), change the HVAC filter, and watch where each downspout sends its water.' },
+      { p: 'By late April or early May the worst is down, and the best outdoor window of the year opens. It is dry enough for stain to cure, cool enough for it to soak in, and still ahead of the summer algae. Pressure washing, deck sealing and [exterior caulk](/services/caulking/) all belong here. A washed deck needs two or three sunny days to dry before stain goes on, so plan around the forecast.' },
       { p: 'Spring is also storm season. After any line of severe storms, walk the yard. Look for lifted shingles from the ground, limbs hung up in the trees, and fence panels that have started to lean. Damage found the next morning is usually a small repair. Damage found in July has had three months of rain in it.' },
 
       { h: 'Summer: work early, or work inside' },
       { p: 'From June through August the plan changes. Heat and humidity make midday work on a deck or a ladder miserable, and stain or paint put on a hot surface does not soak in or cure the way it should. Exterior finishing happens early in the morning or waits for September.' },
-      { p: 'What cannot wait is air and water. The air conditioner runs most of the day, so the filter loads up faster and the condensate drain can clog. Check both every month. Humidity swells wood, which is why a door that latched in March rubs in July; a [small adjustment](/services/door-repair/) and a sealed edge usually fix it. The green film on the north side of the house is algae, and it comes off more easily in its first summer than in its third.' },
+      { p: 'What cannot wait is air and water. The air conditioner runs most of the day, so the filter loads up faster and the condensate drain can clog. Check both every month. Humidity swells wood, which is why a door that latched in March rubs in July; a [small adjustment](/services/door-repair-installation/) and a sealed edge usually fix it. The green film on the north side of the house is algae, and it comes off more easily in its first summer than in its third.' },
       { p: 'Summer is the season for the indoor list too: the [TV that belongs on the wall](/services/tv-mounting/), the [ceiling fan that wobbles](/services/ceiling-fans-light-fixtures/), the nail pops, the dripping faucet.' },
 
       { h: 'Fall: the real gutter season' },
-      { p: 'Generic checklists put gutter cleaning in October. In Huntsville that is too early. The maples start dropping in late October, but the oaks hold on until Thanksgiving or later, and gutters cleaned before they finish will be full again within weeks. The [cleaning that counts](/services/gutter-cleaning/) is in early December, once the trees are bare. Houses under heavy tree cover usually need a second one in late spring, after the oak tassels and seed pods come down.' },
+      { p: 'Generic checklists put gutter cleaning in October. In Huntsville that is too early. The maples start dropping in late October, but the oaks hold on until Thanksgiving or later, and gutters cleaned before they finish will be full again within weeks. The cleaning that counts is in early December, once the trees are bare. Houses under heavy tree cover usually need a second one in late spring, after the oak tassels and seed pods come down.' },
       { p: 'September and early October are the second good window for exterior work. If the deck did not get sealed in May, do it now. Repair and paint soft trim before the winter rain gets into it. Replace weatherstripping and door sweeps while it is still pleasant to leave the door open.' },
       { p: 'Then the second severe-weather season arrives. Give the fence and the gates the same push test they got in February. Inside the city limits, bagged leaves go to the curb, and the city sets [limits on bag size and weight](https://www.huntsvilleal.gov/residents/trash-recycling/residential-trash-collection/residential-curbside-collection-schedule/).' },
       { p: 'The first frost usually comes in early November. Disconnect the garden hoses before it does. A hose left on the spigot traps water where it can freeze and split the pipe just inside the wall.' },
@@ -56,7 +56,7 @@ export default [
       { h: 'Winter: short, but it bites' },
       { p: 'Winter here is brief and mostly mild, and that is the problem. Houses are built for heat, with plumbing in crawlspaces, garages and outside walls, and one hard freeze finds every exposed pipe.' },
       { p: '[Huntsville Utilities](https://www.hsvutil.org) keeps its advice for those nights simple: let the faucets drip, open the cabinet doors under sinks so warm air reaches the pipes, insulate exposed pipes, and know where the main water shut-off is before you need it. Our [storm and freeze guide](/guides/storm-freeze-prep-north-alabama/) has the full checklist.' },
-      { p: 'The rest of winter belongs to indoor work. Heating dries the house out, so hairline cracks in drywall and gaps in caulk show up now. It is a good time for [patching](/services/drywall-repair/), [painting](/services/interior-painting/) and re-caulking tubs and showers. Late winter is also when to prune, cut back and mulch, before spring growth starts.' },
+      { p: 'The rest of winter belongs to indoor work. Heating dries the house out, so hairline cracks in drywall and gaps in caulk show up now. It is a good time for [patching](/services/drywall-repair/), painting and [re-caulking tubs and showers](/services/caulking/). Late winter is also when to prune, cut back and mulch, before spring growth starts.' },
 
       { h: 'If you only do five things' },
       { ol: [
@@ -73,7 +73,7 @@ export default [
       ['Huntsville Utilities', 'https://www.hsvutil.org'],
       ['City of Huntsville: curbside collection schedule', 'https://www.huntsvilleal.gov/residents/trash-recycling/residential-trash-collection/residential-curbside-collection-schedule/'],
     ],
-    related: ['gutters', 'wash', 'deck', 'yard', 'door'],
+    related: ['caulk', 'door', 'dryer', 'alarms', 'drywall'],
   },
 
   /* ───────────────────────────────────────────── 2. Permits and licenses */
@@ -165,7 +165,7 @@ export default [
         'Will anything be dug, and has 811 been contacted?',
       ] },
       { p: 'A good tradesperson answers those without flinching, and says “that part is not mine” when it is true. The boards linked above can confirm whether a license is current.' },
-      { p: 'Our service pages follow the same lines. Each one lists what the job includes and where it stops, for example [plumbing repairs](/services/plumbing-repairs/) and [ceiling fans and light fixtures](/services/ceiling-fans-light-fixtures/).' },
+      { p: 'Our service pages follow the same lines. Each one lists what the job includes and where it stops, for example [faucets and shower heads](/services/faucet-replacement/) and [doors and hardware](/services/door-repair-installation/).' },
     ],
     sources: [
       ['Alabama Home Builders Licensure Board', 'https://hblb.alabama.gov'],
@@ -178,7 +178,7 @@ export default [
       ['EPA: Renovation, Repair and Painting Program', 'https://www.epa.gov/lead/renovation-repair-and-painting-program'],
       ['Alabama 811', 'https://al811.com'],
     ],
-    related: ['repairs', 'plumbing', 'fixtures', 'door', 'deck'],
+    related: ['faucet', 'toilet', 'door', 'fixtures', 'honeydo'],
   },
 
   /* ───────────────────────────────────────────── 3. Storm and freeze prep */
@@ -199,10 +199,10 @@ export default [
       { h: 'Before each storm season' },
       { p: 'Do this walk twice a year, in February and again in October. It takes an hour or so.' },
       { ul: [
-        '**Push on every fence post.** A post that rocks at ground level can go over in the first strong gust, and it takes the panels on both sides with it. [Resetting one post](/services/fence-repair/) is a small job. Rebuilding a run is not.',
+        '**Push on every fence post.** A post that rocks at ground level can go over in the first strong gust, and it takes the panels on both sides with it. Resetting one post is a small job. Rebuilding a run is not.',
         '**Latch and brace the gates.** A gate that swings free in the wind can tear out its own hinges.',
         '**Look up.** Dead limbs, limbs over the roof and trees leaning toward the house are work for a tree service, and it is easier to schedule one before a storm than after.',
-        '**Clear the gutters and downspouts.** Storm rain can come an inch or two at a time. [Clogged gutters](/services/gutter-cleaning/) send it down the wall and against the foundation.',
+        '**Clear the gutters and downspouts.** Storm rain can come an inch or two at a time. Clogged gutters send it down the wall and against the foundation.',
         '**Store or tie down what can fly.** Trampolines, patio umbrellas, grills, trash cans and loose lumber.',
         '**Check the roof from the ground.** Binoculars work. Lifted or missing shingles and loose flashing are worth a roofer’s visit before the wind gets under them.',
         '**Photograph the house.** Each side of the exterior, the roof and every room. If you ever file a claim, the “before” pictures do a lot of talking.',
@@ -215,9 +215,9 @@ export default [
         '**Take photos before you move anything.** Wide shots and close-ups, from several angles. Your insurer will want to see the damage as the storm left it.',
         '**Stop the water.** A tarp over a roof opening or a broken window keeps a small loss from growing. Go on a roof only if it is dry, low and sound. Otherwise put a bucket under the leak and call a roofer.',
         '**Call your insurance company** before you authorize permanent repairs, and keep the receipts for temporary ones.',
-        '**Then clean up.** Limbs on the ground, broken fence panels and scattered debris can be [cut up and hauled](/services/yard-cleanup/) once the photos are taken.',
+        '**Then clean up.** Limbs on the ground, broken fence panels and scattered debris can be cut up and hauled once the photos are taken.',
       ] },
-      { p: 'Who does what after a storm follows the same lines as any other repair. A handyman can cut up limbs that are on the ground, [rebuild fence sections](/services/fence-repair/), replace damaged trim, [patch drywall](/services/drywall-repair/) once the leak is fixed, and [haul the debris](/services/junk-removal/). A tree service handles anything hung up in a tree or resting on the house. Anything near power lines waits for Huntsville Utilities. Roof repairs over $2,500 need a licensed roofer in Alabama, and Madison County requires a permit for re-roofing at any cost. Our [permits and licenses guide](/guides/alabama-handyman-permits-licenses/) has the details.' },
+      { p: 'Who does what after a storm follows the same lines as any other repair. A handyman can replace damaged trim, [refit a door](/services/door-repair-installation/) and [patch drywall](/services/drywall-repair/) once the leak is fixed. Fence contractors and haulers take the yard. A tree service handles anything hung up in a tree or resting on the house. Anything near power lines waits for Huntsville Utilities. Roof repairs over $2,500 take a roofing license in Alabama, and Madison County requires a permit for re-roofing at any cost. Our [permits and licenses guide](/guides/alabama-handyman-permits-licenses/) has the details.' },
       { note: ['Be careful who you hire after a storm', 'Big storms bring crews knocking on doors. Ask for a written estimate, do not pay in full up front, and for roofing over $2,500 or any job over $10,000 confirm the license with the [Home Builders Licensure Board](https://hblb.alabama.gov). A contractor who needs you to sign today is not in a hurry for your benefit.'] },
 
       { h: 'Before a hard freeze' },
@@ -227,11 +227,11 @@ export default [
         'Find the main water shut-off and show everyone in the house where it is. Try the valve. One that has not moved in years may not move when you need it.',
         'Disconnect garden hoses and drain them. A hose left on the spigot traps water in the pipe behind it.',
         'Put insulated covers on the outdoor spigots.',
-        'Wrap exposed pipes in the crawlspace, garage and attic in foam sleeves. It is a [small job](/services/plumbing-repairs/) with a large payoff.',
+        'Wrap exposed pipes in the crawlspace, garage and attic in foam sleeves. It is a small job with a large payoff.',
         'Seal the gaps where pipes and cables pass through the foundation or outside walls, so cold wind does not blow straight onto the plumbing.',
       ] },
       { p: 'When a hard freeze is in the forecast, [Huntsville Utilities](https://www.hsvutil.org) keeps its advice short: let faucets drip, open the cabinet doors under sinks so warm air can reach the pipes, insulate exposed pipes, and know where the main shut-off is. Two more habits help. Keep the heat on if you travel, and keep the garage door closed if water lines run through the garage.' },
-      { p: '**If a faucet only trickles,** a pipe has probably frozen. Leave the faucet open and warm the pipe gently with a hair dryer or towels soaked in hot water. Never use an open flame. If you cannot find or reach the frozen section, shut off the main and call a certified plumber. If a pipe has already burst, shut off the main first, photograph the damage, and then make the call. Once the plumbing is fixed, the wet drywall and trim are ordinary [repair work](/services/home-repairs/).' },
+      { p: '**If a faucet only trickles,** a pipe has probably frozen. Leave the faucet open and warm the pipe gently with a hair dryer or towels soaked in hot water. Never use an open flame. If you cannot find or reach the frozen section, shut off the main and call a certified plumber. If a pipe has already burst, shut off the main first, photograph the damage, and then make the call. Once the plumbing is fixed, the wet drywall and trim are ordinary [repair work](/services/drywall-repair/).' },
 
       { h: 'Crawlspaces and hose bibs' },
       { p: 'Many Huntsville houses, especially older ones, sit over a crawlspace. It is where storm water and cold air both end up, so it earns a look a few times a year.' },
@@ -262,7 +262,7 @@ export default [
       ['Alabama Home Builders Licensure Board', 'https://hblb.alabama.gov'],
       ['Madison County Inspection Department: residential', 'https://www.madisoncountyal.gov/departments/inspection/residential'],
     ],
-    related: ['fence', 'yard', 'gutters', 'plumbing', 'junk'],
+    related: ['alarms', 'door', 'drywall', 'caulk', 'smart'],
   },
 
   /* ───────────────────────────────────────────── 4. Move-in punch list */
@@ -287,25 +287,25 @@ export default [
         '**Walk the outside during the first good rain.** Watch where each gutter overflows and where each downspout sends its water. It should run away from the foundation, not pool against it.',
         '**Look in the attic and the crawlspace the day after that rain.** A flashlight is enough. You are looking for dark stains on the underside of the roof, damp insulation, and standing water or wet soil under the house.',
       ] },
-      { p: 'Anything that turns up here goes to the top of the list. A [gutter cleaning](/services/gutter-cleaning/) and a couple of downspout extensions are the first things to try when a crawlspace is damp.' },
+      { p: 'Anything that turns up here goes to the top of the list. A gutter cleaning and a couple of downspout extensions are the first things to try when a crawlspace is damp.' },
 
       { h: 'First month: make it yours' },
       { p: 'These are the jobs that turn “the place the movers left our things” into home. They bundle well, so write the whole list down before you call anyone.' },
       { ul: [
         '**Mount the TVs.** Decide on the height while sitting where you will actually watch. Over a fireplace is almost always too high. More on [TV mounting](/services/tv-mounting/).',
-        '**Hang the art, mirrors, shelves and curtain rods.** Heavy pieces need studs or proper anchors, and plaster walls in older houses take different hardware from new drywall. See [picture and shelf hanging](/services/picture-hanging/).',
+        '**Hang the art, mirrors and curtains.** Heavy pieces need studs or proper anchors, and plaster walls in older houses take different hardware from new drywall. See [picture and mirror hanging](/services/picture-hanging/) and [blinds and curtains](/services/blinds-curtain-installation/).',
         '**Assemble the furniture** that arrived flat, and anchor tall bookcases and dressers to the wall if there are children in the house. See [furniture assembly](/services/furniture-assembly/).',
-        '**Fix the doors that stick or will not latch.** Some of it is the house and some of it is the season, as explained below. See [door repair](/services/door-repair/).',
-        '**Re-caulk the tubs and showers** if the old bead is cracked, stained or pulling away. Water behind a tub surround does slow, quiet damage.',
-        '**Deal with the small plumbing annoyances:** the running toilet, the dripping faucet, the slow drain. See [plumbing repairs](/services/plumbing-repairs/).',
-        '**Swap the light fixtures and ceiling fans you cannot live with.** In an Alabama summer, a working [ceiling fan](/services/ceiling-fans-light-fixtures/) in each bedroom earns its keep.',
-        '**Haul off the moving debris** and whatever the last owners left in the garage. See [junk removal](/services/junk-removal/).',
+        '**Fix the doors that stick or will not latch.** Some of it is the house and some of it is the season, as explained below. See [doors and hardware](/services/door-repair-installation/).',
+        '**Re-caulk the tubs and showers** if the old bead is cracked, stained or pulling away. Water behind a tub surround does slow, quiet damage. See [caulking](/services/caulking/).',
+        '**Deal with the small plumbing annoyances:** the running toilet, the dripping faucet, the slow drain. See [toilets](/services/toilet-repair-replacement/), [faucets](/services/faucet-replacement/) and [drains](/services/drain-clearing/).',
+        '**Clean the dryer vent.** You have no idea when it was last done. See [dryer vent cleaning](/services/dryer-vent-cleaning/).',
+        '**Set up storage before the garage fills.** Shelves on one wall save months of stepping over boxes. See [closet and garage shelving](/services/closet-garage-shelving/).',
       ] },
 
       { h: 'What surprises people about houses here' },
       { p: '**Red clay.** The soil across most of Madison County is iron-rich red clay. It stains concrete, brick, siding and socks, and fresh stains come off far more easily than old ones. It also swells when wet and shrinks when dry, which moves a house a little with the seasons.' },
       { p: '**Sticking doors and hairline cracks.** Both are usually that seasonal movement plus humidity, not a failing foundation. A hairline crack at the corner of a door frame that opens and closes through the year is common here. Cracks that keep growing, doors that get steadily worse and floors that slope are worth a foundation specialist’s opinion.' },
-      { p: '**Pollen.** Tree pollen peaks in March and April and coats cars, porches and patio furniture in yellow. Wait to [wash the house](/services/pressure-washing/) until it is over, usually by late April or May.' },
+      { p: '**Pollen.** Tree pollen peaks in March and April and coats cars, porches and patio furniture in yellow. Wait to wash the house until it is over, usually by late April or May.' },
       { p: '**Humidity.** Summers are long and wet, with normal highs near 91°F in July and August. Bathroom fans matter, shaded siding grows green algae, and exterior wood needs sealing on a schedule.' },
       { p: '**Rain that arrives all at once.** Huntsville gets well over 50 inches of rain a year, and a single line of storms can drop an inch or two in an afternoon. Gutters and downspout extensions do more work here than in drier places.' },
       { p: '**Two storm seasons.** The [National Weather Service office in Huntsville](https://www.weather.gov/hun) tracks a spring severe-weather season from late February to early May and a second from late October into early December. Decide where the household shelters and set up alerts that will wake you. Our [storm and freeze guide](/guides/storm-freeze-prep-north-alabama/) covers the house side of it.' },
@@ -317,7 +317,7 @@ export default [
       { ul: [
         '**Household hazardous waste** such as paint, batteries, automotive fluids and electronics goes to the drive-through facility at 1055 A Cleaner Way. The city lists it as free to use and open weekdays. Check the [current hours](https://www.huntsvilleal.gov/residents/trash-recycling/residential-household-hazardous-waste/) before you load the car.',
         '**Bulky items, appliances and construction debris** go to the Huntsville landfill at 4100 Leeman Ferry Road.',
-        '**Everything you would rather not deal with** can be [hauled away](/services/junk-removal/).',
+        '**Everything you would rather not deal with** is a job for a hauling company.',
       ] },
       { p: 'Madison and unincorporated Madison County have their own rules and schedules, so check with your own provider if you live outside the city.' },
 
@@ -326,7 +326,7 @@ export default [
         '**Contact 811 before digging.** Fence posts, mailbox posts and tree planting all count. Alabama requires a free utility locate at least two full working days ahead, and a locate is only good for a limited time. Start at [al811.com](https://al811.com).',
         '**Read the covenants.** Master-planned neighborhoods such as [Hampton Cove](/service-areas/hampton-cove-owens-cross-roads/) and the [Village of Providence](/service-areas/research-park-providence/), and many subdivisions in [Madison](/service-areas/madison-al/), often set rules for fence style and height, exterior colors and outbuildings. Get approval in writing first.',
         '**Check for a historic district.** Twickenham, Old Town, Five Points and Alabama A&M are locally designated, and exterior changes there need approval from the [Historic Preservation Commission](https://www.huntsvilleal.gov/development/building-construction/historic-preservation/about/) before work starts.',
-        '**Know who can do what.** Alabama reserves some work for licensed trades. Our [permits and licenses guide](/guides/alabama-handyman-permits-licenses/) sorts it out.',
+        '**Know who can do what.** Alabama reserves some work for trades that hold a state license. Our [permits and licenses guide](/guides/alabama-handyman-permits-licenses/) sorts it out.',
       ] },
       { note: ['Renting, or in temporary housing?', 'Most of the first-week list still applies: find the shut-off, test the alarms, change the filter, and photograph the condition of the place on day one. Ask the landlord before mounting anything heavy, and [patch the holes](/services/drywall-repair/) properly when you leave.'] },
     ],
@@ -337,6 +337,6 @@ export default [
       ['National Weather Service, Huntsville', 'https://www.weather.gov/hun'],
       ['Alabama 811', 'https://al811.com'],
     ],
-    related: ['tv', 'hang', 'assembly', 'door', 'moving'],
+    related: ['tv', 'hang', 'assembly', 'blinds', 'door'],
   },
 ];

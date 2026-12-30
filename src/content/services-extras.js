@@ -1,9 +1,8 @@
 /*
- * Services, part 1 — outside the house.
- *
- * Text may use **bold** and [links](/root-relative/path/).
- * `key` ties a service to a callout on the 3D model (see assets/js/house/scene.js).
- * `tasks` feed the job-list builder: [label, minutes low, minutes high].
+ * Extras: pages written for the first version of the menu and switched off.
+ * None of them is built unless its key is listed under `extras` in
+ * src/site.config.js: gutters, wash, yard, fence, deck, junk, moving, paint.
+ * They show the whole house in the 3D figure, not a marked spot.
  */
 export default [
   {
@@ -11,7 +10,7 @@ export default [
     slug: 'gutter-cleaning',
     name: 'Gutter Cleaning',
     short: 'Gutter cleaning',
-    group: 'outside',
+    group: 'extras',
     h1: 'Gutter Cleaning in Huntsville, AL',
     metaTitle: 'Gutter Cleaning Huntsville AL | Cleanouts & Small Repairs',
     metaDesc: 'Hand-cleaned gutters and flushed downspouts for Huntsville, Madison and Madison County homes. Sagging runs re-hung, leaks sealed, photos of what we find.',
@@ -52,7 +51,7 @@ export default [
       ['Guards reduce cleaning; they don’t end it', 'Screens and covers keep out leaves, but pine needles and shingle grit still get through. Expect to rinse them out every year or two.'],
     ],
     limits: [
-      'Roof repairs. We photograph what we see, but in Alabama roofing work over $2,500 belongs to a licensed roofer.',
+      'Roof repairs. We photograph what we see, but in Alabama roofing work over $2,500 takes a roofer’s license.',
       'Steep or three-story roofs that can’t be reached safely from a ladder.',
       'Full gutter replacement, which is a job for a seamless-gutter installer.',
     ],
@@ -72,80 +71,11 @@ export default [
   },
 
   {
-    key: 'door',
-    slug: 'door-repair',
-    name: 'Door Repair & Trim',
-    short: 'Door repair & trim',
-    group: 'outside',
-    h1: 'Door Repair & Trim Carpentry in Huntsville, AL',
-    metaTitle: 'Door Repair Huntsville AL | Sticking Doors, Jambs & Trim',
-    metaDesc: 'Sticking doors, rotted exterior jambs, drafty thresholds, baseboards and trim repaired across Huntsville and Madison County. Clear quote before work starts.',
-    blurb: 'Sticking doors, rotted jambs, drafty thresholds and the trim around them.',
-    lead: 'A door that sticks in August and swings free in January isn’t haunted. It’s Huntsville. Humidity swells the wood, clay soil nudges the frame, and rain splashing off the porch rots the bottom of the jamb. We plane, shim, re-hang and rebuild, so doors close with one finger and seal when they’re shut.',
-    time: '30 min–3 hrs',
-    spec: [
-      ['Typical time on site', '30–60 min to tune a door · 2–3 hrs to rebuild a rotted jamb'],
-      ['Best time of year', 'Any. Exterior paint and caulk want a dry day above 50°F'],
-      ['Permit', 'None for repairs. Historic districts review visible exterior changes'],
-      ['What we need from you', 'Interior or exterior, wood or metal, and a photo of the problem corner'],
-    ],
-    includes: [
-      'Doors that stick, rub, drag or won’t latch: planed, shimmed and re-hung',
-      'Rotted exterior jambs and brickmould cut out and rebuilt in rot-proof material',
-      'New weatherstripping, door sweeps and adjustable thresholds',
-      'Interior door replacement, with new slabs trimmed to fit old openings',
-      'Hinges, strike plates, door stops, closers and passage handles',
-      'Storm doors, screen doors and pet doors',
-      'Baseboard, casing, crown and quarter-round: repairs and new runs',
-      'Rotted window sills, fascia and corner boards',
-    ],
-    local: {
-      h: 'What the climate does to a door frame',
-      p: [
-        'Most door calls trace back to water or movement. The bottom six inches of an exterior jamb sits where rain splashes back off the threshold, and after a few humid summers the wood goes soft even under good paint. We cut the rot back to sound wood and splice in PVC or treated stock, so the repair outlasts the rest of the frame.',
-        'The other culprit is the ground. The red clay under most of Madison County swells when it’s wet and shrinks when it dries, and door frames ride along. That is why a door that latched fine in spring starts catching the strike plate in late summer. A seasonal tune-up is normal. A door that keeps getting worse, with cracks growing above it, deserves a look from a foundation specialist, and we will tell you if that is what we are seeing.',
-        'In [Twickenham, Old Town](/service-areas/downtown-twickenham-old-town/) and [Five Points](/service-areas/five-points/), original doors are often worth saving. We repair before we replace, and visible exterior changes in those districts go through the city’s Historic Preservation Commission first.',
-      ],
-    },
-    steps: [
-      ['Diagnose', 'We check the gap around the door, the hinges and the strike to see whether the door, the frame or the house has moved.'],
-      ['Fix the cause', 'Long screws into the framing, a shimmed hinge or a planed edge: the smallest fix that actually solves it.'],
-      ['Seal it', 'Bare wood gets primed, and exterior repairs are caulked and painted so the fix doesn’t become next year’s rot.'],
-      ['Test', 'It should close with one finger, latch without a shove and show no daylight around the edges.'],
-    ],
-    know: [
-      ['Try the long-screw trick first', 'A sagging door often just needs a 3-inch screw through the top hinge into the wall stud. If that fixes it, you didn’t need us.'],
-      ['Go easy with the plane in summer', 'Wood swollen with humidity shrinks back in winter. We take off the minimum and seal the cut edge so it stops drinking moisture.'],
-      ['Locks are a separate trade', 'Alabama licenses locksmiths through its Electronic Security Board of Licensure. Rekeying, lock repair and lockouts are a locksmith’s job. We stay with the door, the frame and the trim, and we’ll tell you when a question belongs to a locksmith.'],
-    ],
-    limits: [
-      'Rekeying, lock repair and lockouts, which need a licensed locksmith.',
-      'Structural framing changes, such as widening an opening in a load-bearing wall.',
-      'Garage door springs and openers.',
-    ],
-    faqs: [
-      ['Why does my door stick in summer but not in winter?', 'Wood absorbs moisture from humid summer air and swells, and the clay soil under most Huntsville homes expands when wet, shifting the frame slightly. In winter both shrink back. A careful adjustment at the hinges usually fixes it without removing much wood.'],
-      ['Can a rotted door frame be repaired, or does the whole door need replacing?', 'If the rot is confined to the lower part of the jamb and the exterior trim, which is the usual pattern, it can be cut out and rebuilt in place for much less than a new prehung unit. If the sill and the subfloor beneath it are soft too, replacement makes more sense.'],
-      ['Do you replace interior doors?', 'Yes. Older Huntsville homes rarely have square openings, so we scribe and trim new slabs to fit, mortise the hinges to match the existing frame and bore for the hardware.'],
-      ['Do I need approval to replace a front door in a historic district?', 'Inside Huntsville’s locally designated districts (Twickenham, Old Town, Five Points and Alabama A&M) exterior changes are reviewed by the Historic Preservation Commission before work starts. Like-for-like repairs are treated differently from replacements, so check with the city’s preservation office first. We are glad to work from whatever they approve.'],
-    ],
-    related: ['paint', 'drywall', 'repairs'],
-    tasks: [
-      ['Fix a sticking or sagging door', 30, 60],
-      ['Replace weatherstripping and a door sweep', 30, 45],
-      ['Rebuild a rotted exterior door jamb', 120, 180],
-      ['Hang a new interior door', 60, 120],
-      ['Install a storm door', 90, 150],
-      ['Replace a run of baseboard or casing', 45, 90],
-    ],
-  },
-
-  {
     key: 'moving',
     slug: 'moving-help',
     name: 'Moving Help & Heavy Lifting',
     short: 'Moving help',
-    group: 'hauling',
+    group: 'extras',
     h1: 'Moving Help & Heavy Lifting in Huntsville, AL',
     metaTitle: 'Moving Help Huntsville AL | Loading, Unloading & Heavy Lifting',
     metaDesc: 'Labor-only moving help in Huntsville and Madison: load or unload your rental truck, move furniture between rooms, reassemble beds. You bring the truck.',
@@ -208,7 +138,7 @@ export default [
     slug: 'pressure-washing',
     name: 'Pressure Washing',
     short: 'Pressure washing',
-    group: 'outside',
+    group: 'extras',
     h1: 'Pressure Washing in Huntsville, AL',
     metaTitle: 'Pressure Washing Huntsville AL | Driveways, Siding & Decks',
     metaDesc: 'Driveways, house washing, decks, fences and patios cleaned at the right pressure for each surface. Red clay stains and green algae are our specialty.',
@@ -274,7 +204,7 @@ export default [
     slug: 'junk-removal',
     name: 'Junk Removal & Hauling',
     short: 'Junk removal & hauling',
-    group: 'hauling',
+    group: 'extras',
     h1: 'Junk Removal & Hauling in Huntsville, AL',
     metaTitle: 'Junk Removal Huntsville AL | Furniture, Cleanouts & Debris',
     metaDesc: 'Furniture, appliances, garage cleanouts and renovation debris hauled away in Huntsville and Madison County. We lift it from wherever it sits and sweep up.',
@@ -327,7 +257,7 @@ export default [
       ['How is junk removal priced?', 'By how much room your things take up on the trailer, plus any unusual labor such as disassembly or a long carry. A photo is usually enough for a firm quote.'],
       ['Will you take just one item?', 'Yes. A single couch, mattress or dead refrigerator is a common call, and it is easy to add to a visit for other small jobs.'],
     ],
-    related: ['moving', 'yard', 'repairs'],
+    related: ['moving', 'yard', 'honeydo'],
     tasks: [
       ['Haul away a single large item', 20, 30],
       ['Haul a trailer load', 60, 90],
@@ -340,7 +270,7 @@ export default [
     slug: 'yard-cleanup',
     name: 'Yard Cleanup',
     short: 'Yard cleanup',
-    group: 'outside',
+    group: 'extras',
     h1: 'Yard Cleanup in Huntsville, AL',
     metaTitle: 'Yard Cleanup Huntsville AL | Leaves, Shrubs & Storm Debris',
     metaDesc: 'One-time and seasonal yard cleanups in Huntsville and Madison: leaves bagged or hauled, shrubs trimmed, beds mulched, storm limbs cut up and removed.',
@@ -407,7 +337,7 @@ export default [
     slug: 'fence-repair',
     name: 'Fence Repair',
     short: 'Fence repair',
-    group: 'outside',
+    group: 'extras',
     h1: 'Fence Repair in Huntsville, AL',
     metaTitle: 'Fence Repair Huntsville AL | Posts, Pickets & Sagging Gates',
     metaDesc: 'Leaning posts reset, broken pickets and rails replaced, sagging gates squared up and storm-damaged sections rebuilt across Huntsville and Madison County.',
@@ -474,7 +404,7 @@ export default [
     slug: 'deck-repair',
     name: 'Deck Repair & Staining',
     short: 'Deck repair & staining',
-    group: 'outside',
+    group: 'extras',
     h1: 'Deck Repair & Staining in Huntsville, AL',
     metaTitle: 'Deck Repair Huntsville AL | Boards, Railings & Staining',
     metaDesc: 'Soft deck boards replaced, wobbly railings and stairs rebuilt, and tired wood washed and stained. Deck repair for Huntsville, Madison and Madison County.',
@@ -533,6 +463,75 @@ export default [
       ['Tighten or repair a deck railing', 45, 90],
       ['Repair deck stairs', 90, 180],
       ['Wash and stain a deck (two visits)', 300, 480],
+    ],
+  },
+
+  {
+    key: 'paint',
+    slug: 'interior-painting',
+    name: 'Interior Painting',
+    short: 'Interior painting',
+    group: 'extras',
+    h1: 'Interior Painting in Huntsville, AL',
+    metaTitle: 'Interior Painting Huntsville AL | Rooms, Trim & Touch-Ups',
+    metaDesc: 'One room, a hallway, the trim or a front door: small interior painting jobs done with real prep in Huntsville and Madison. Patching and priming included.',
+    blurb: 'One room, one hallway or just the trim, with the patching and prep done first.',
+    lead: 'We paint the jobs a painting crew won’t put on the schedule: one bedroom, the hallway, the trim that never got its second coat, the patch left by last year’s leak. Most of a good paint job is preparation, so we fill, sand, caulk and prime before a roller touches the wall.',
+    time: '2–8 hrs',
+    spec: [
+      ['Typical time on site', '3–5 hrs for an average bedroom, walls only · about a day with ceiling and trim'],
+      ['Tell us', 'Room size or photos, the colors if you have chosen them, and whether ceilings and trim are included'],
+      ['Permit', 'None. Huntsville generally treats painting as cosmetic work'],
+      ['Weather', 'Interior work goes ahead year-round. Humid days just dry more slowly'],
+    ],
+    includes: [
+      'Single rooms, hallways, stairwells and accent walls',
+      'Ceilings',
+      'Trim, baseboards, doors and door frames',
+      'Patching, sanding, caulking and priming before paint',
+      'Stain-blocking primer over old water stains',
+      'Dark-to-light color changes',
+      'Touch-ups for move-outs and listings',
+      'Wallpaper removal, and the wall repair that follows',
+      'Small exterior jobs: front doors, shutters, porch ceilings and railings',
+    ],
+    local: {
+      h: 'Painting in a humid climate, in houses of every age',
+      p: [
+        'Humidity is the main local factor. Water-based paint dries by evaporation, and on a muggy July day it takes its time. Running the air conditioning helps more than opening windows. Bathrooms and laundry rooms should get a mildew-resistant paint and a working exhaust fan, or the ceiling above the shower will peel again.',
+        'New homes in [Madison](/service-areas/madison-al/), [Harvest](/service-areas/harvest-monrovia/) and [Meridianville](/service-areas/meridianville-hazel-green/) usually come with builder-grade flat paint that scuffs when you look at it and can’t be scrubbed. Repainting the high-traffic rooms in a washable finish is one of the most common requests from homeowners a year or two in. It is also a good moment to fix the nail pops and settling cracks that have shown up, which is [drywall repair](/services/drywall-repair/).',
+        'In the older neighborhoods, assume paint from before 1978 may contain lead until a test says otherwise. Intact paint isn’t the hazard. Sanding and scraping are. Paid work that disturbs more than six square feet of old paint in a room has to follow the EPA’s lead-safe rules and be done by a certified firm.',
+      ],
+    },
+    steps: [
+      ['Move and cover', 'Furniture goes to the middle of the room under plastic, floors are covered, and switch plates and hardware come off.'],
+      ['Prep', 'Holes filled, rough spots sanded, gaps at the trim caulked, repairs spot-primed.'],
+      ['Cut in and roll', 'Two coats, edges cut by brush, walls rolled top to bottom while the edge is still wet.'],
+      ['Put the room back', 'Plates and hardware go back on, furniture returns, and leftover paint is labeled with the room and the date.'],
+    ],
+    know: [
+      ['Sheen is a decision', 'Flat hides flaws but marks easily. Eggshell or satin suits most rooms. Semi-gloss belongs on trim, doors and in bathrooms, where it gets wiped down.'],
+      ['Test the color on the wall', 'Colors shift with the light. A north-facing room turns the same gray cooler. Paint a two-foot sample and look at it in the morning and again in the evening before you commit.'],
+      ['Old paint doesn’t go in the trash cart', 'Huntsville’s curbside crews don’t take paint. The household hazardous waste drop-off at 1055 A Cleaner Way does, and the city lists it as free to use.'],
+    ],
+    limits: [
+      'Whole-house exterior repaints, which are a painting contractor’s job.',
+      'Cabinet refinishing that needs spray-shop work.',
+      'Lead-paint abatement.',
+    ],
+    faqs: [
+      ['How long does it take to paint a room?', 'An average bedroom takes three to five hours for the walls in two coats, including prep. Adding the ceiling, trim and doors makes it a full day. Dark colors, heavy patching and high ceilings add time.'],
+      ['Do I need to buy the paint?', 'Either way works. If you have chosen a brand and color, we can pick it up or you can have it waiting. If you are undecided, we will suggest a durable, washable finish for the room.'],
+      ['Can you paint just one wall or touch up a few spots?', 'Yes to one wall. Touch-ups are trickier, because paint that has been on the wall for a few years no longer matches what is in the can, even from the same can. Painting the whole wall from corner to corner is usually the only way to make a repair vanish.'],
+      ['Is the paint in my older Huntsville home a lead hazard?', 'If the house was built before 1978, some layers may contain lead. Paint in good condition is generally not the danger. Dust from sanding, scraping or demolition is. The EPA requires lead-safe practices and a certified firm for paid work that disturbs more than six square feet per room indoors, or twenty square feet outside.'],
+    ],
+    related: ['drywall', 'door', 'honeydo'],
+    tasks: [
+      ['Paint a bedroom (walls, two coats)', 180, 300],
+      ['Paint a ceiling', 90, 180],
+      ['Paint trim and doors in one room', 120, 240],
+      ['Paint an accent wall', 90, 150],
+      ['Paint a front door', 90, 150],
     ],
   },
 ];

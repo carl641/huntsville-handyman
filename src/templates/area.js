@@ -37,7 +37,7 @@ export function areaPage(ctx, a) {
 
       <section class="block" aria-labelledby="jobs">
         <h2 class="block__h" id="jobs">Jobs these houses tend to need</h2>
-        <ul class="jobs">${a.jobs.map(([key, why]) => {
+        <ul class="jobs">${a.jobs.filter(([key]) => byKey[key]).map(([key, why]) => {
           const s = byKey[key];
           return `<li class="jobs__item">
             <a class="jobs__link" href="${ctx.to(serviceUrl(s))}"><span class="jobs__no" aria-hidden="true">${pad2(s.no)}</span><span class="jobs__name">${esc(s.short)}</span>${arrow}</a>

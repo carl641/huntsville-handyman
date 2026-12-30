@@ -10,7 +10,8 @@ export const plain = (text) => String(text)
 
 /**
  * Inline markup: **bold** and [label](/root-relative/ or https://…).
- * Internal links are rewritten relative to the page being built.
+ * Internal links are rewritten relative to the page being built. A link to a
+ * service that is switched off becomes plain text.
  */
 export function inline(text, ctx) {
   return esc(text)
@@ -18,8 +19,13 @@ export function inline(text, ctx) {
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => (
       /^https?:/.test(url)
         ? `<a href="${url}" rel="noopener" class="ext">${label}</a>`
-        : `<a href="${ctx.to(url)}">${label}</a>`
+        : isOff(url, ctx) ? label : `<a href="${ctx.to(url)}">${label}</a>`
     ));
+}
+
+function isOff(url, ctx) {
+  const m = /^\/services\/([^/]+)\//.exec(url);
+  return !!m && !ctx.site.services.some((s) => s.slug === m[1]);
 }
 
 /** Page context: knows where the page lives, so links can be relative. */

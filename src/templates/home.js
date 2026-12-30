@@ -8,7 +8,7 @@ function tour(ctx) {
   const { services, groups, home } = ctx.site;
   const rows = groups.map((g) => {
     const list = services.filter((s) => s.group === g.id);
-    return `<h3 class="rows__group">${esc(g.long)}${g.id === 'inside' ? ' <span>the roof lifts off for these</span>' : ''}</h3>
+    return `<h3 class="rows__group">${esc(g.long)}${g === groups[0] ? ' <span>the roof lifts off for these</span>' : ''}</h3>
       <ol class="rows" start="${list[0].no}">${list.map((s) => `
         <li class="row" data-house-key="${s.key}" data-house-label="${esc(s.short)}">
           <a class="row__link" href="${ctx.to(serviceUrl(s))}">
@@ -76,7 +76,7 @@ function local(ctx) {
         <p class="cond__unit">${esc(c.unit)}</p>
         <h3 class="cond__h">${esc(c.h)}</h3>
         <p class="cond__p">${inline(c.p, ctx)}</p>
-        <p class="cond__links">${c.links.map((k) => `<a href="${ctx.to(serviceUrl(byKey[k]))}">${esc(byKey[k].short)}</a>`).join('')}</p>
+        <p class="cond__links">${c.links.filter((k) => byKey[k]).map((k) => `<a href="${ctx.to(serviceUrl(byKey[k]))}">${esc(byKey[k].short)}</a>`).join('')}</p>
       </li>`).join('');
   const tabs = calendar.map((m, i) => `<button class="months__tab" type="button" role="tab" id="mt-${i}" aria-controls="mp-${i}" aria-selected="false" tabindex="-1"><span>${esc(m.short)}</span></button>`).join('');
   const panels = calendar.map((m, i) => `
@@ -168,7 +168,7 @@ export function home(ctx) {
   const { config, faqs } = ctx.site;
   const homeFaqs = faqs.flatMap((g) => g.items.filter((i) => i.home).map((i) => [i.q, i.a]));
   const title = `${config.name} | Odd Jobs & Home Repairs in ${config.city}, ${config.state}`;
-  const description = `Handyman for ${config.city}, Madison and ${config.county}, ${config.state}: gutters, doors, drywall, TV mounting, fence and deck repair, hauling. ${config.textable ? 'Call or text' : 'Call'} ${config.phone.display}.`;
+  const description = `Handyman for ${config.city}, Madison and ${config.county}, ${config.state}: doors, drywall, faucets, TV mounting, blinds, shelving and honey-do lists. ${config.textable ? 'Call or text' : 'Call'} ${config.phone.display}.`;
   return page({
     ctx,
     title,

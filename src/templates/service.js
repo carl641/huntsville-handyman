@@ -14,7 +14,8 @@ export function servicePage(ctx, s) {
   const { byKey, groups, areas, config } = ctx.site;
   const group = groups.find((g) => g.id === s.group);
   const trail = [['Home', '/'], ['Services', '/services/'], [s.name, serviceUrl(s)]];
-  const lower = s.short.charAt(0) === 'T' && s.short.startsWith('TV') ? s.short : s.short.charAt(0).toLowerCase() + s.short.slice(1);
+  const lower = s.short.startsWith('TV') ? s.short : s.short.charAt(0).toLowerCase() + s.short.slice(1);
+  const verb = /s$/.test(s.short) ? 'go' : 'happens';
 
   const head = `<header class="phead">
   <div class="wrap phead__grid">
@@ -30,8 +31,8 @@ export function servicePage(ctx, s) {
         mode: 'focus',
         focus: s.key,
         no: s.no,
-        caption: s.key === 'repairs' ? 'The whole house: one visit, one list. Drag to turn.' : `Where ${lower} happens. Drag to turn.`,
-        label: `A 3D cutaway model of a house, turned to show where ${lower} happens.`,
+        caption: s.caption || `Where ${lower} ${verb}. Drag to turn.`,
+        label: `A 3D cutaway model of a house, turned to show where ${lower} ${verb}.`,
       })}
     </div>
   </div>
@@ -126,7 +127,7 @@ export function servicesIndex(ctx) {
   const { services, groups, config } = ctx.site;
   const trail = [['Home', '/'], ['Services', '/services/']];
   const title = `Handyman Services in ${config.city}, ${config.state} | ${services.length} Kinds of Odd Jobs`;
-  const description = `Every job ${config.name} takes on in ${config.city}, Madison and ${config.county}: outdoor repairs, hauling, indoor fixes and punch lists, with typical time on site.`;
+  const description = `Every job ${config.name} takes on in ${config.city}, Madison and ${config.county}: plumbing fixes, doors, mounting, drywall and full lists, with typical time on site.`;
   const body = `<header class="phead phead--plain">
   <div class="wrap">
     ${P.crumbs(ctx, trail)}
@@ -169,7 +170,7 @@ function referHere(ctx) {
   const { home } = ctx.site;
   return `<div class="refer refer--wide">
   <h2 class="refer__h" id="not-title">Not on the list, on purpose</h2>
-  <p class="refer__p">Some work belongs to licensed trades in Alabama. If it turns up on your list, we will tell you and point you to the right kind of company.</p>
+  <p class="refer__p">Some work belongs to other trades in Alabama. If it turns up on your list, we will tell you and point you to the right kind of company.</p>
   <table class="refer__table">
     <thead><tr><th scope="col">The job</th><th scope="col">Who should do it</th></tr></thead>
     <tbody>${home.referrals.map(([job, who]) => `<tr><td>${esc(job)}</td><td>${esc(who)}</td></tr>`).join('')}</tbody>

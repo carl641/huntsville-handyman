@@ -10,12 +10,12 @@ import { Part, m4, lerp, clamp, smoothstep } from './engine.js';
 const C = {
   wall: 0xf6f1e7, trim: 0xfffdf8, roof: 0x30353d, door: 0xf2561d, glass: 0x33404d,
   lawn: 0xbfc7a3, shrub: 0x86a077, leaf: 0x6f9068, pine: 0x5c7f63, trunk: 0x8c6b50,
-  concrete: 0xddd7cb, dirty: 0xb9b1a3, clean: 0xf3efe6,
+  concrete: 0xddd7cb,
   wood: 0xcfae84, woodNew: 0xf0d9af, woodDark: 0xa9855e, fence: 0xcdb592,
-  soil: 0x4b3a2f, clay: 0xb9542e, mulch: 0x6b4a36, kraft: 0xc9a27a, tape: 0xead9b9,
+  soil: 0x4b3a2f, clay: 0xb9542e, mulch: 0x6b4a36, kraft: 0xc9a27a, 
   metal: 0x9aa0a6, steel: 0xc9ced2, ink: 0x1b2026, orange: 0xff5b14, red: 0xe2431b, white: 0xffffff,
   floor: 0xe4d8c0, sofa: 0x5a6b7b, rug: 0xd9603a, counter: 0x3b424b, cabinet: 0xfbf8f1,
-  paint: 0xc3d0ae, autumn: 0xd98a3d, brick: 0xb9542e, lamp: 0xffd27a,
+  tile: 0xdfe8e6, water: 0xa9c6cf, towel: 0xd9603a, shade: 0xf0e6d2, drape: 0xb9c9b0, brick: 0xb9542e, lamp: 0xffd27a,
 };
 
 const T = 0.2;                 // wall thickness
@@ -28,21 +28,34 @@ const CX = (X0 + X1) / 2, CZ = (Z0 + Z1) / 2;
 const rad = (d) => (d * Math.PI) / 180;
 
 export const ANCHORS = {
-  gutters:  { pos: [-2.1, 3.2, 2.2],   az: 26,  el: 27, zoom: 1.9, open: 0, follow: 'roof' },
-  door:     { pos: [-1.0, 1.75, 1.8],  az: 14,  el: 22, zoom: 2.2, open: 0 },
-  moving:   { pos: [0.25, 1.35, 2.2],  az: 30,  el: 26, zoom: 2.2, open: 0 },
-  wash:     { pos: [5.0, 0.75, 4.6],   az: 50,  el: 36, zoom: 1.9, open: 0 },
-  junk:     { pos: [5.2, 1.45, 0.9],   az: 66,  el: 30, zoom: 2.0, open: 0 },
-  yard:     { pos: [-4.9, 0.95, 4.7],  az: -34, el: 30, zoom: 1.9, open: 0 },
-  fence:    { pos: [-6.7, 1.6, 0.6],   az: -31, el: 27, zoom: 2.1, open: 0 },
-  deck:     { pos: [0.5, 0.95, -4.7],  az: 152, el: 30, zoom: 1.9, open: 0 },
-  tv:       { pos: [-0.65, 2.35, -3.1], az: 20, el: 36, zoom: 2.1, open: 1 },
-  hang:     { pos: [-1.8, 2.3, -1.9],  az: 58,  el: 34, zoom: 2.2, open: 1 },
-  fixtures: { pos: [-0.4, 2.7, -1.1],  az: 38,  el: 40, zoom: 2.1, open: 1 },
-  plumbing: { pos: [-3.6, 1.6, -2.95], az: -24, el: 38, zoom: 2.3, open: 1 },
-  drywall:  { pos: [-2.0, 1.9, -2.22], az: -62, el: 34, zoom: 2.3, open: 1 },
-  paint:    { pos: [-2.0, 2.45, -1.2], az: -52, el: 33, zoom: 2.2, open: 1 },
-  assembly: { pos: [-2.1, 2.35, -0.1], az: -44, el: 34, zoom: 2.2, open: 1 },
+  // plumbing & bath
+  bath:     { pos: [-3.35, 1.55, -0.72], az: 4,   el: 40, zoom: 2.5, open: 1 },
+  toilet:   { pos: [-3.95, 1.05, -0.35], az: 10,  el: 42, zoom: 2.5, open: 1 },
+  drain:    { pos: [-3.2, 0.72, 0.62],   az: 22,  el: 40, zoom: 2.7, open: 1 },
+  faucet:   { pos: [-3.6, 1.62, -2.95],  az: -24, el: 38, zoom: 2.4, open: 1 },
+  disposal: { pos: [-3.6, 0.85, -2.5],   az: -20, el: 52, zoom: 2.6, open: 1 },
+  // electrical & lighting
+  fixtures: { pos: [-0.4, 2.7, -1.1],    az: 38,  el: 40, zoom: 2.1, open: 1 },
+  outlets:  { pos: [-1.8, 1.5, 0.3],     az: 60,  el: 34, zoom: 2.5, open: 1 },
+  // doors & hardware
+  door:     { pos: [-0.75, 1.4, 1.75],   az: 14,  el: 22, zoom: 2.2, open: 0 },
+  // home safety
+  alarms:   { pos: [-1.78, 2.68, -0.4],  az: 52,  el: 32, zoom: 2.4, open: 1 },
+  // smart home & mounts
+  doorbell: { pos: [-0.34, 1.6, 1.75],   az: 32,  el: 20, zoom: 2.3, open: 0 },
+  tv:       { pos: [-0.65, 1.95, -3.1],  az: 20,  el: 36, zoom: 2.1, open: 1 },
+  smart:    { pos: [-1.62, 1.95, -3.14], az: 26,  el: 34, zoom: 2.5, open: 1 },
+  // around the house
+  hang:     { pos: [-1.8, 1.85, -1.95],  az: 58,  el: 34, zoom: 2.2, open: 1 },
+  blinds:   { pos: [1.5, 2.3, -0.5],     az: -48, el: 36, zoom: 2.2, open: 1 },
+  assembly: { pos: [1.2, 1.35, -2.0],    az: -36, el: 40, zoom: 2.4, open: 1 },
+  drywall:  { pos: [-2.0, 1.75, -2.05],  az: -62, el: 34, zoom: 2.3, open: 1 },
+  shelving: { pos: [-2.15, 2.25, -0.1],  az: -52, el: 34, zoom: 2.4, open: 1 },
+  caulk:    { pos: [-4.32, 0.86, 0.55],  az: 40,  el: 44, zoom: 2.5, open: 1 },
+  dryer:    { pos: [-4.65, 1.35, -1.35], az: 34,  el: 48, zoom: 2.5, open: 1 },
+  // whole lists
+  honeydo:    { pos: [-2.25, 1.75, -2.45], az: -10, el: 32, zoom: 2.4, open: 1 },
+  commercial: { pos: [5.2, 1.95, 2.2],     az: 48,  el: 28, zoom: 1.9, open: 0 },
 };
 
 export function buildScene() {
@@ -65,7 +78,7 @@ export function buildScene() {
 
   /* ---- hardscape -------------------------------------------------------- */
   const hard = P('hardscape', { intro: ['fade', 0.35] });
-  hard.box(5.2, 0, 3.0, 3.2, 0.05, 7.0, C.dirty);                      // driveway
+  hard.box(5.2, 0, 3.0, 3.2, 0.05, 7.0, C.concrete);                      // driveway
   for (const z of [1.25, 3.0, 4.75]) hard.line([3.6, 0.052, z], [6.8, 0.052, z], 0);
   hard.box(-1.0, 0, 4.6, 1.1, 0.05, 3.8, C.concrete);                  // front walk
   for (const z of [3.7, 4.65, 5.6]) hard.line([-1.55, 0.052, z], [-0.45, 0.052, z], 0);
@@ -139,6 +152,15 @@ export function buildScene() {
     door.line([b, FL + y + h, z], [a, FL + y + h, z], 0).line([a, FL + y + h, z], [a, FL + y, z], 0);
   }
   door.box(-0.63, FL + 0.98, Z1 + 0.05, 0.07, 0.07, 0.06, C.ink, -1);
+  door.box(-0.63, FL + 1.18, Z1 + 0.045, 0.06, 0.06, 0.03, C.steel, 0);         // deadbolt
+
+  const bell = P('doorbell', { intro: ['rise', 0.94], role: 'wall', normal: [0, 0, 1], keys: ['doorbell'] });
+  bell.box(-0.34, FL + 1.12, Z1 + 0.025, 0.09, 0.2, 0.05, C.ink, 0);
+  bell.box(-0.34, FL + 1.24, Z1 + 0.055, 0.045, 0.045, 0.012, C.steel, -1);
+  bell.box(-0.34, FL + 1.15, Z1 + 0.055, 0.045, 0.045, 0.012, C.orange, -1);
+  bell.box(1.42, FL + 2.36, Z1 + 0.06, 0.07, 0.07, 0.12, C.ink, 0);             // camera under the eave
+  bell.box(1.42, FL + 2.3, Z1 + 0.18, 0.12, 0.12, 0.22, C.white, 0);
+  bell.box(1.42, FL + 2.32, Z1 + 0.295, 0.08, 0.08, 0.012, C.ink, -1);
 
   /* ---- the dividing wall inside ---------------------------------------- */
   const PX = -1.9;                                   // partition centre line
@@ -155,14 +177,44 @@ export function buildScene() {
   living.box(-0.65, FL + 0.42, 0.7, 2.0, 0.44, 0.2, C.sofa);
   living.box(-1.75, FL, 0.38, 0.2, 0.62, 0.8, C.sofa);
   living.box(0.45, FL, 0.38, 0.2, 0.62, 0.8, C.sofa);
-  living.frustum(1.15, FL, -2.8, 0.16, 0.2, 0.3, 6, C.wall);                    // plant
-  living.frustum(1.15, FL + 0.3, -2.8, 0.14, 0.34, 0.5, 6, C.leaf);
-  living.frustum(1.15, FL + 0.8, -2.8, 0.34, 0.08, 0.36, 6, C.leaf);
+  living.frustum(1.25, FL, 1.05, 0.16, 0.2, 0.3, 6, C.wall);                    // plant
+  living.frustum(1.25, FL + 0.3, 1.05, 0.14, 0.34, 0.5, 6, C.leaf);
+  living.frustum(1.25, FL + 0.8, 1.05, 0.34, 0.08, 0.36, 6, C.leaf);
 
   const tv = P('tv', { intro: ['fade', 0.9], role: 'inside', keys: ['tv'] });
   tv.box(-0.65, FL + 1.05, Z0 + T + 0.045, 1.5, 0.86, 0.07, C.ink);
   tv.box(-0.65, FL + 1.1, Z0 + T + 0.085, 1.4, 0.76, 0.012, 0x2b3742, -1);
   tv.box(-0.02, FL + 1.075, Z0 + T + 0.09, 0.03, 0.02, 0.01, C.orange, -1);
+
+  tv.box(-0.65, FL + 0.86, Z0 + T + 0.07, 1.0, 0.09, 0.1, C.ink);               // sound bar
+
+  const smart = P('smart', { intro: ['fade', 0.9], role: 'inside', keys: ['smart'] });
+  smart.box(-1.62, FL + 1.38, Z0 + T + 0.02, 0.26, 0.26, 0.04, C.white, 0);     // thermostat
+  smart.box(-1.62, FL + 1.43, Z0 + T + 0.045, 0.16, 0.16, 0.012, C.orange, -1);
+  smart.frustum(-1.42, FL + 0.46, -2.96, 0.08, 0.07, 0.16, 8, C.ink, 0);        // speaker on the console
+
+  const wiring = P('switches', { intro: ['fade', 0.9], role: 'inside', keys: ['outlets'] });
+  wiring.box(PX + 0.08, FL + 1.06, 0.3, 0.02, 0.24, 0.16, C.white, 0);
+  wiring.box(PX + 0.1, FL + 1.13, 0.3, 0.03, 0.1, 0.05, C.orange, -1);
+  wiring.box(PX + 0.08, FL + 0.28, -0.3, 0.02, 0.22, 0.14, C.white, 0);
+  wiring.box(PX + 0.092, FL + 0.41, -0.3, 0.01, 0.05, 0.06, C.ink, -1);
+  wiring.box(PX + 0.092, FL + 0.32, -0.3, 0.01, 0.05, 0.06, C.ink, -1);
+
+  const alarm = P('alarm', { intro: ['fade', 0.9], role: 'inside', keys: ['alarms'] });
+  alarm.with(m4.mul(m4.translation(PX + 0.07, FL + 2.24, -0.4), m4.rotationZ(rad(-90))), (p) => {
+    p.frustum(0, 0, 0, 0.17, 0.14, 0.07, 12, C.white, 0);
+    p.frustum(0, 0.07, 0, 0.03, 0.03, 0.012, 6, C.red, -1);
+  });
+
+  /* ---- shades and curtains on the east window --------------------------- */
+  const blinds = P('blinds', { intro: ['fade', 0.9], role: 'inside', keys: ['blinds'] });
+  const wx = X1 - T - 0.06;
+  blinds.box(wx, FL + 2.24, -0.5, 0.06, 0.05, 2.5, C.ink, 0);                   // rod
+  blinds.box(wx + 0.01, FL + 2.12, -0.5, 0.07, 0.09, 1.66, C.white, 0);         // headrail
+  blinds.box(wx + 0.01, FL + 1.42, -0.5, 0.03, 0.7, 1.6, C.shade, 0);
+  for (let i = 1; i < 6; i++) blinds.line([wx - 0.008, FL + 1.42 + i * 0.117, -1.3], [wx - 0.008, FL + 1.42 + i * 0.117, 0.3], 0);
+  blinds.box(wx, FL + 1.39, -0.5, 0.05, 0.035, 1.62, C.white, 0);
+  for (const z of [-1.56, -1.43, 0.43, 0.56]) blinds.box(wx - 0.02, FL + 0.7, z, 0.07, 1.54, 0.12, C.drape, 0);
 
   const hang = P('gallery', { intro: ['fade', 0.9], role: 'inside', keys: ['hang'] });
   const fx = PX + 0.07;
@@ -199,41 +251,127 @@ export function buildScene() {
   kitchen.box(-2.25, FL, -2.84, 0.62, 1.85, 0.72, C.steel);                     // fridge
   kitchen.line([-2.56, FL + 1.2, -2.478], [-1.94, FL + 1.2, -2.478], 0);
 
-  const sink = P('sink', { intro: ['fade', 0.9], role: 'inside', keys: ['plumbing'] });
+  const list = P('list', { intro: ['fade', 0.9], role: 'inside', keys: ['honeydo'] });
+  list.box(-2.25, FL + 1.28, -2.47, 0.34, 0.44, 0.012, C.white, 0);             // the list on the fridge
+  for (let i = 0; i < 5; i++) {
+    list.box(-2.365, FL + 1.61 - i * 0.07, -2.46, 0.035, 0.035, 0.008, i < 2 ? C.orange : C.ink, -1);
+    list.box(-2.21, FL + 1.615 - i * 0.07, -2.46, 0.2, 0.016, 0.008, C.ink, -1);
+  }
+  list.box(-2.25, FL + 1.7, -2.455, 0.06, 0.06, 0.02, C.red, -1);
+
+  const disposal = P('disposal', { intro: ['fade', 0.9], role: 'inside', keys: ['disposal'] });
+  disposal.box(-3.6, FL + 0.1, -2.592, 0.56, 0.7, 0.012, C.ink, -1);            // open cabinet
+  disposal.frustum(-3.6, FL + 0.3, -2.5, 0.13, 0.15, 0.34, 10, C.steel);
+  disposal.frustum(-3.6, FL + 0.64, -2.5, 0.07, 0.07, 0.15, 8, C.metal, 0);
+  for (const x of [-3.92, -3.28]) disposal.box(x, FL + 0.08, -2.36, 0.03, 0.74, 0.44, C.cabinet, 0);
+
+  const sink = P('sink', { intro: ['fade', 0.9], role: 'inside', keys: ['faucet'] });
   sink.box(-3.6, FL + 0.93, -2.86, 0.62, 0.014, 0.42, C.steel);
   sink.box(-3.6, FL + 0.93, -3.1, 0.05, 0.3, 0.05, C.metal);
   sink.box(-3.6, FL + 1.2, -3.02, 0.05, 0.05, 0.2, C.metal);
 
-  /* ---- painting + patching, on the left face of the dividing wall ------- */
-  const paint = P('paint', { intro: ['fade', 0.9], role: 'inside', keys: ['drywall', 'paint'] });
+  /* ---- patching, on the left face of the dividing wall ------------------ */
+  const patch = P('patch', { intro: ['fade', 0.9], role: 'inside', keys: ['drywall'] });
   const px = PX - 0.076;
-  paint.box(px, FL + 0.02, -0.98, 0.012, WH - 0.04, 0.62, C.paint, -1);         // finished section
-  paint.line([px - 0.007, FL + 0.02, -1.29], [px - 0.007, FL + WH - 0.02, -1.29], 0);
-  [[-1.42, 2.25], [-1.66, 1.7], [-1.9, 2.4]].forEach(([z, h]) => paint.box(px, FL + 0.02, z, 0.012, h, 0.22, C.paint, -1));
-  paint.box(px, FL + 1.15, -2.22, 0.012, 0.5, 0.56, C.white, 0);                // fresh patch
-  paint.box(px - 0.004, FL + 1.25, -2.22, 0.012, 0.3, 0.34, 0xe9e4d8, 0);
-  // step ladder
-  paint.with(m4.mul(m4.translation(-2.75, FL, -1.55), m4.rotationZ(rad(13))), (p) => {
-    p.box(0, 0, -0.24, 0.05, 1.55, 0.05, C.orange, 0).box(0, 0, 0.24, 0.05, 1.55, 0.05, C.orange, 0);
-    for (let i = 1; i <= 4; i++) p.box(0, i * 0.31, 0, 0.14, 0.03, 0.46, C.steel, 0);
+  patch.box(px, FL + 1.05, -2.05, 0.012, 0.62, 0.66, C.white, 0);
+  patch.box(px - 0.006, FL + 1.18, -2.05, 0.012, 0.36, 0.4, 0xe0d9c9, 0);
+  patch.with(m4.mul(m4.translation(-2.4, FL, -1.42), m4.rotationZ(rad(11))), (p) => {   // step ladder
+    p.box(0, 0, -0.2, 0.05, 1.05, 0.05, C.orange, 0).box(0, 0, 0.2, 0.05, 1.05, 0.05, C.orange, 0);
+    for (let i = 1; i <= 3; i++) p.box(0, i * 0.28, 0, 0.14, 0.03, 0.38, C.steel, 0);
   });
-  paint.with(m4.mul(m4.translation(-3.45, FL, -1.55), m4.rotationZ(rad(-13))), (p) => {
-    p.box(0, 0, -0.24, 0.04, 1.55, 0.04, C.orange, 0).box(0, 0, 0.24, 0.04, 1.55, 0.04, C.orange, 0);
+  patch.with(m4.mul(m4.translation(-2.85, FL, -1.42), m4.rotationZ(rad(-11))), (p) => {
+    p.box(0, 0, -0.2, 0.04, 1.05, 0.04, C.orange, 0).box(0, 0, 0.2, 0.04, 1.05, 0.04, C.orange, 0);
   });
-  paint.box(-3.1, FL + 1.5, -1.55, 0.3, 0.04, 0.56, C.steel, 0);
-  paint.frustum(-2.55, FL, -0.75, 0.11, 0.11, 0.22, 8, C.steel, 0);             // paint can
-  paint.frustum(-2.55, FL + 0.22, -0.75, 0.1, 0.1, 0.012, 8, C.paint, -1);
+  patch.box(-2.62, FL + 1.02, -1.42, 0.26, 0.04, 0.46, C.steel, 0);
+  patch.frustum(-3.05, FL, -2.0, 0.12, 0.14, 0.24, 8, C.white, 0);              // bucket of compound
+
+  /* ---- hall closet: shelves, rod and clothes ---------------------------- */
+  const closet = P('closet', { intro: ['fade', 0.9], role: 'inside', keys: ['shelving'] });
+  const cx = PX - 0.07 - 0.19;
+  for (const z of [-0.86, 0.46]) closet.box(cx, FL, z, 0.38, 2.0, 0.04, C.woodNew);
+  closet.box(cx, FL + 1.96, -0.2, 0.38, 0.04, 1.36, C.woodNew);
+  closet.box(cx, FL + 1.56, -0.2, 0.36, 0.035, 1.28, C.woodNew, 0);
+  closet.box(cx, FL, -0.2, 0.036, 1.56, 0.036, C.woodNew, 0);
+  closet.box(cx, FL + 1.42, -0.52, 0.03, 0.03, 0.6, C.steel, 0);
+  [[-0.74, C.sofa], [-0.62, C.rug], [-0.5, C.trim], [-0.38, C.leaf]].forEach(([z, c]) => closet.box(cx, FL + 0.66, z, 0.3, 0.74, 0.07, c, 0));
+  for (const y of [0.3, 0.7, 1.12]) closet.box(cx, FL + y, 0.13, 0.36, 0.035, 0.6, C.woodNew, 0);
+  closet.box(cx, FL + 0.335, 0.12, 0.28, 0.24, 0.42, C.kraft, 0);
+  closet.box(cx, FL + 0.735, 0.1, 0.28, 0.16, 0.36, C.sofa, 0);
+  closet.box(cx, FL + 1.595, -0.45, 0.28, 0.24, 0.4, C.kraft, 0).box(cx, FL + 1.595, 0.1, 0.28, 0.2, 0.44, C.rug, 0);
+
+  /* ---- bathroom: low cutaway walls, tub, toilet, basin ------------------ */
+  const BX = -2.95, BZ = -0.86, BL = X0 + T;                                    // its east and north sides
+  const bathroom = P('bathroom', { intro: ['fade', 0.9], role: 'inside' });
+  bathroom.box((BL + BX) / 2, FL, (BZ + Z1 - T) / 2, BX - BL, 0.015, Z1 - T - BZ, C.tile, -1);
+  for (let x = BL + 0.35; x < BX; x += 0.35) bathroom.line([x, FL + 0.017, BZ], [x, FL + 0.017, Z1 - T], 0);
+  for (let z = BZ + 0.35; z < Z1 - T; z += 0.35) bathroom.line([BL, FL + 0.017, z], [BX, FL + 0.017, z], 0);
+  bathroom.box((BL + BX) / 2, FL, BZ, BX - BL + 0.1, 1.5, 0.1, C.wall);
+  bathroom.box(BX, FL, 1.12, 0.1, 0.9, 0.56, C.wall);                           // stub by the front wall
+
+  const tub = P('tub', { intro: ['fade', 0.9], role: 'inside', keys: ['caulk'] });
+  const tx = BL + 0.37, tz = 0.52;
+  tub.box(tx, FL, tz, 0.72, 0.44, 1.7, C.white);
+  tub.box(tx, FL + 0.441, tz, 0.5, 0.006, 1.42, C.water, 0);
+  tub.box(BL + 0.02, FL + 0.44, tz, 0.035, 0.045, 1.7, C.orange, -1);           // the fresh bead
+  tub.box(tx + 0.37, FL, tz, 0.03, 0.03, 1.7, C.orange, -1);
+  tub.with(m4.mul(m4.translation(tx + 0.62, FL + 0.05, 0.95), m4.rotationX(rad(90))), (p) => {   // caulk gun
+    p.frustum(0, -0.18, 0, 0.045, 0.045, 0.34, 8, C.orange, 0).frustum(0, 0.16, 0, 0.03, 0.006, 0.14, 6, C.white, 0);
+  });
+
+  const shower = P('shower', { intro: ['fade', 0.9], role: 'inside', keys: ['faucet'] });
+  shower.box(tx, FL + 0.6, BZ + 0.09, 0.04, 1.35, 0.04, C.metal, 0);
+  shower.box(tx, FL + 1.92, BZ + 0.2, 0.04, 0.04, 0.26, C.metal, 0);
+  shower.frustum(tx, FL + 1.82, BZ + 0.34, 0.12, 0.05, 0.1, 10, C.steel, 0);
+  shower.box(tx, FL + 0.62, BZ + 0.16, 0.06, 0.06, 0.18, C.metal, 0);
+
+  const toilet = P('toilet', { intro: ['fade', 0.9], role: 'inside', keys: ['toilet'] });
+  const ox = -3.95;
+  toilet.box(ox, FL + 0.38, BZ + 0.17, 0.44, 0.4, 0.2, C.white);                // tank
+  toilet.box(ox, FL + 0.78, BZ + 0.17, 0.48, 0.04, 0.24, C.white, 0);
+  toilet.box(ox - 0.16, FL + 0.68, BZ + 0.285, 0.09, 0.03, 0.03, C.metal, 0);
+  toilet.frustum(ox, FL, BZ + 0.5, 0.13, 0.2, 0.36, 10, C.white);
+  toilet.box(ox, FL + 0.2, BZ + 0.3, 0.26, 0.18, 0.2, C.white, 0);
+  toilet.frustum(ox, FL + 0.36, BZ + 0.5, 0.23, 0.23, 0.045, 10, C.white);
+
+  const fittings = P('fittings', { intro: ['fade', 0.9], role: 'inside', keys: ['bath'] });
+  fittings.box(-3.35, FL + 1.12, BZ + 0.12, 0.56, 0.03, 0.03, C.metal, 0);      // towel bar + towel
+  for (const x of [-3.62, -3.08]) fittings.box(x, FL + 1.1, BZ + 0.09, 0.05, 0.07, 0.08, C.metal, 0);
+  fittings.box(-3.38, FL + 0.6, BZ + 0.13, 0.34, 0.55, 0.05, C.towel);
+  fittings.box(BL + 0.05, FL + 0.8, 0.5, 0.04, 0.04, 0.7, C.metal, 0);          // grab bar over the tub
+
+  const basin = P('basin', { intro: ['fade', 0.9], role: 'inside', keys: ['drain'] });
+  basin.box(-3.2, FL + 0.7, 0.62, 0.42, 0.13, 0.52, C.white);
+  basin.box(-3.22, FL + 0.831, 0.62, 0.28, 0.006, 0.36, C.water, 0);
+  basin.box(-3.02, FL + 0.83, 0.62, 0.04, 0.16, 0.04, C.metal, 0).box(-3.08, FL + 0.96, 0.62, 0.14, 0.035, 0.035, C.metal, 0);
+  basin.box(-3.22, FL + 0.36, 0.62, 0.055, 0.34, 0.055, C.metal, 0);            // tailpiece and trap
+  basin.box(-3.13, FL + 0.32, 0.62, 0.23, 0.055, 0.055, C.metal, 0).box(-3.04, FL + 0.32, 0.62, 0.055, 0.2, 0.055, C.metal, 0);
+  for (const z of [0.4, 0.84]) basin.box(-3.03, FL, z, 0.04, 0.7, 0.04, C.metal, 0);
+
+  /* ---- laundry: washer, dryer and the vent through the west wall -------- */
+  const laundry = P('laundry', { intro: ['fade', 0.9], role: 'inside' });
+  const lx = BL + 0.42;
+  laundry.box(lx, FL, -2.05, 0.62, 0.86, 0.6, C.white);
+  laundry.box(lx, FL + 0.861, -2.05, 0.42, 0.01, 0.42, C.steel, 0);
+  const dryer = P('dryer', { intro: ['fade', 0.9], role: 'inside', keys: ['dryer'] });
+  dryer.box(lx, FL, -1.38, 0.62, 0.86, 0.6, C.white);
+  dryer.with(m4.mul(m4.translation(lx + 0.31, FL + 0.44, -1.38), m4.rotationZ(rad(-90))), (p) => {
+    p.frustum(0, 0, 0, 0.22, 0.22, 0.03, 12, C.steel, 0).frustum(0, 0.03, 0, 0.15, 0.15, 0.012, 12, C.glass, -1);
+  });
+  dryer.box(lx + 0.315, FL + 0.74, -1.38, 0.012, 0.07, 0.5, C.ink, -1);
+  for (let i = 0; i < 5; i++) dryer.frustum(BL + 0.06, FL + 0.86 + i * 0.09, -1.38, 0.075, 0.075, 0.07, 8, C.metal, 0);   // vent hose
+  const hood = P('ventHood', { intro: ['fade', 1.2], role: 'wall', normal: [-1, 0, 0], keys: ['dryer'] });
+  hood.box(X0 - 0.06, FL + 1.18, -1.38, 0.12, 0.2, 0.22, C.steel, 0);
 
   /* ---- flat-pack bookcase, mid-build ------------------------------------ */
   const kit = P('assembly', { intro: ['fade', 0.9], role: 'inside', keys: ['assembly'] });
-  const bx = PX - 0.07 - 0.17;
-  kit.box(bx, FL, -0.52, 0.34, 1.95, 0.04, C.woodNew).box(bx, FL, 0.32, 0.34, 1.95, 0.04, C.woodNew);
-  for (const y of [0.05, 0.68, 1.3, 1.91]) kit.box(bx, FL + y, -0.1, 0.34, 0.04, 0.8, C.woodNew, 0);
-  kit.box(PX - 0.085, FL, -0.1, 0.014, 1.95, 0.86, C.woodNew, -1);
-  kit.with(m4.mul(m4.translation(-3.3, FL, 0.25), m4.rotationY(rad(18))), (p) => {
-    p.box(0, 0, 0, 1.35, 0.13, 0.5, C.kraft);                                   // the box it came in
-    p.line([-0.675, 0.131, 0], [0.675, 0.131, 0], 0);
-    p.box(0.15, 0.13, 0.05, 0.84, 0.035, 0.34, C.woodNew, 0);                   // loose shelf
+  const bz = -2.0, bx = X1 - T - 0.18;
+  for (const z of [bz - 0.42, bz + 0.42]) kit.box(bx, FL, z, 0.32, 1.7, 0.04, C.woodNew);
+  for (const y of [0.05, 0.62, 1.18]) kit.box(bx, FL + y, bz, 0.32, 0.04, 0.8, C.woodNew, 0);
+  kit.with(m4.mul(m4.translation(0.72, FL, -2.0), m4.rotationY(rad(74))), (p) => {
+    p.box(0, 0, 0, 1.1, 0.13, 0.46, C.kraft);                                   // the box it came in
+    p.line([-0.55, 0.131, 0], [0.55, 0.131, 0], 0);
+    p.box(0.1, 0.13, 0.03, 0.78, 0.035, 0.3, C.woodNew, 0);                     // loose shelf
+    p.box(-0.1, 0.165, 0.05, 0.24, 0.03, 0.03, C.orange, -1);                   // screwdriver
   });
 
   /* ---- roof (lifts and ghosts when the house opens) --------------------- */
@@ -260,22 +398,15 @@ export function buildScene() {
   roof.box(0.7, EAVE + 0.75, -2.3, 0.72, 1.55, 0.6, C.brick);                   // chimney
   roof.box(0.7, EAVE + 2.3, -2.3, 0.86, 0.1, 0.74, C.concrete);
 
-  const gutters = P('gutters', { pivot: [CX, EAVE, CZ], intro: ['drop', 1.3], role: 'roof', keys: ['gutters'] });
+  const gutters = P('gutters', { pivot: [CX, EAVE, CZ], intro: ['drop', 1.3], role: 'roof' });
   gutters.box(CX, EAVE + 0.01, Z1 + OV + 0.075, X1 - X0 + 2 * OV, 0.13, 0.15, C.trim);
   gutters.box(CX, EAVE + 0.01, Z0 - OV - 0.075, X1 - X0 + 2 * OV, 0.13, 0.15, C.trim);
 
-  const ladder = P('ladder', { intro: ['pop', 2.0], pivot: [-2.1, 0, 3.0], keys: ['gutters'] });
-  ladder.with(m4.mul(m4.translation(-2.1, 0, 3.02), m4.rotationX(rad(-13.5))), (p) => {
-    p.box(-0.21, 0, 0, 0.05, 3.3, 0.06, C.steel).box(0.21, 0, 0, 0.05, 3.3, 0.06, C.steel);
-    for (let y = 0.3; y < 3.2; y += 0.3) p.box(0, y, 0, 0.4, 0.035, 0.04, C.steel, 0);
-  });
-  ladder.frustum(-1.55, 0, 3.2, 0.15, 0.19, 0.3, 8, C.orange);                  // bucket
-
   /* ---- deck -------------------------------------------------------------- */
-  const deck = P('deck', { pivot: [0.5, 0, -4.65], intro: ['pop', 1.55], keys: ['deck'] });
+  const deck = P('deck', { pivot: [0.5, 0, -4.65], intro: ['pop', 1.55] });
   deck.box(0.5, 0, -4.65, 3.7, 0.22, 2.4, C.woodDark);
   for (let i = 0; i < 12; i++) {
-    deck.box(0.5, 0.22, -5.9 + 0.104 + i * 0.2083, 3.84, 0.06, 0.195, i === 4 || i === 5 ? C.woodNew : C.wood, 0);
+    deck.box(0.5, 0.22, -5.9 + 0.104 + i * 0.2083, 3.84, 0.06, 0.195, C.wood, 0);
   }
   for (const [x, z] of [[-1.37, -5.86], [0.5, -5.86], [2.37, -5.86], [2.37, -4.65], [2.37, -3.5]]) deck.box(x, 0.28, z, 0.1, 1.0, 0.1, C.wood);
   deck.box(0.5, 1.2, -5.86, 3.84, 0.06, 0.12, C.wood);
@@ -286,7 +417,7 @@ export function buildScene() {
 
   /* ---- fence: every run fades when it gets between you and the yard ------ */
   const FH = 1.65;
-  const fenceRun = (name, axis, at, a, b, normal, t, ghostable, fix) => {
+  const fenceRun = (name, axis, at, a, b, normal, t, ghostable) => {
     const f = P(name, { intro: ['rise', t], role: ghostable ? 'fence' : 'static', normal, pivot: [0, 0, 0] });
     const len = b - a, bays = Math.max(1, Math.round(len / 2.1));
     const put = (p, c, y0, lenC, h, thick, color, w) => slabBox(p, axis, c, y0, at, lenC, h, thick, color, w);
@@ -298,7 +429,6 @@ export function buildScene() {
     const n = Math.round(len / 0.165), step = len / n;
     for (let i = 0; i < n; i++) {
       const c = a + step * (i + 0.5);
-      if (fix && c > fix[0] && c < fix[1]) continue;
       put(f, c, 0.07, step - 0.014, FH, 0.035, C.fence, 0);
     }
     return f;
@@ -307,60 +437,31 @@ export function buildScene() {
   fenceRun('fenceLeft', 'x', -7.75, -6.25, 0.6, [-1, 0, 0], 1.66, true);
   fenceRun('fenceRight', 'x', 7.75, -6.25, -1.2, [1, 0, 0], 1.72, true);
   fenceRun('fenceRightFront', 'z', -1.2, X1, 7.75, [0, 0, 1], 1.78, false);
-  fenceRun('fenceLeftFront', 'z', 0.6, -7.75, X0, [0, 0, 1], 1.84, false, [-7.2, -6.2]);
-  const fix = P('fenceFix', { intro: ['rise', 1.84], keys: ['fence'] });
-  for (let i = 0; i < 4; i++) fix.box(-7.12 + i * 0.165, 0.07, 0.6, 0.151, FH, 0.035, C.woodNew, 0);
-  fix.with(m4.mul(m4.translation(-6.5, 0, 0.76), m4.rotationX(rad(9))), (p) => p.box(0, 0.02, 0, 0.151, FH, 0.035, C.woodNew, 0));
-  fix.with(m4.mul(m4.translation(-6.9, 0, 1.25), m4.rotationY(rad(24))), (p) => p.box(0, 0.02, 0, 1.5, 0.035, 0.151, C.woodNew, 0));
+  fenceRun('fenceLeftFront', 'z', 0.6, -7.75, X0, [0, 0, 1], 1.84, false);
 
-  /* ---- driveway being washed --------------------------------------------- */
-  const wash = P('wash', { intro: ['fade', 1.9], keys: ['wash'] });
-  wash.box(4.02, 0.05, 4.5, 0.66, 0.012, 4.0, C.clean, 0);
-  wash.box(4.72, 0.05, 5.05, 0.66, 0.012, 2.9, C.clean, 0);
-  wash.box(5.42, 0.05, 5.6, 0.66, 0.012, 1.8, C.clean, 0);
-  wash.box(6.2, 0.2, 5.2, 0.44, 0.34, 0.56, C.red);                             // washer
-  wash.box(6.2, 0.54, 5.14, 0.3, 0.14, 0.3, C.ink, 0);
-  wash.with(m4.mul(m4.translation(6.2, 0.17, 5.44), m4.rotationZ(rad(90))), (p) => {
-    p.frustum(0, 0.2, 0, 0.17, 0.17, 0.07, 8, C.ink, 0).frustum(0, -0.27, 0, 0.17, 0.17, 0.07, 8, C.ink, 0);
-  });
-  wash.with(m4.mul(m4.translation(6.2, 0.4, 4.9), m4.rotationX(rad(-24))), (p) => p.box(0, 0, 0, 0.4, 0.55, 0.04, C.ink, 0));
-  wash.with(m4.mul(m4.translation(5.42, 0.07, 4.62), m4.rotationX(rad(58))), (p) => p.box(0, 0, 0, 0.035, 1.25, 0.035, C.ink, 0));
-  wash.frustum(5.42, 0.062, 4.62, 0.3, 0.3, 0.07, 10, C.steel, 0);
-
-  /* ---- trailer loaded for the dump --------------------------------------- */
-  const trailer = P('trailer', { pivot: [5.2, 0, 0.9], intro: ['pop', 2.1], keys: ['junk'] });
-  trailer.box(5.2, 0.42, 0.9, 1.7, 0.08, 2.6, C.ink);
-  trailer.box(4.37, 0.5, 0.9, 0.05, 0.42, 2.6, C.steel).box(6.03, 0.5, 0.9, 0.05, 0.42, 2.6, C.steel);
-  trailer.box(5.2, 0.5, -0.38, 1.7, 0.42, 0.05, C.steel);
-  trailer.box(5.2, 0.4, 2.75, 0.09, 0.07, 1.1, C.ink, 0);
-  trailer.box(5.2, 0.05, 3.2, 0.07, 0.36, 0.07, C.ink, 0);
-  for (const x of [4.22, 6.18]) {
-    trailer.with(m4.mul(m4.translation(x, 0.36, 1.0), m4.rotationZ(rad(90))), (p) => p.frustum(0, -0.09, 0, 0.31, 0.31, 0.18, 10, C.ink, 0));
+  /* ---- the work van ------------------------------------------------------- */
+  const van = P('van', { pivot: [5.2, 0, 2.2], intro: ['pop', 2.1], keys: ['commercial'] });
+  van.box(5.2, 0.34, 1.75, 1.6, 1.42, 2.9, C.white);                            // body
+  van.box(5.2, 0.34, 3.6, 1.56, 0.62, 0.8, C.white);                            // hood
+  van.box(5.2, 0.96, 3.3, 1.44, 0.62, 0.26, C.glass);                           // windshield
+  van.box(5.2, 0.7, 1.75, 1.63, 0.12, 2.9, C.orange, -1);                       // stripe
+  for (const x of [4.392, 6.008]) van.box(x, 1.08, 2.78, 0.02, 0.44, 0.6, C.glass, 0);
+  for (const x of [4.39, 6.01]) {
+    van.line([x, 0.4, 2.35], [x, 1.7, 2.35], 0).line([x, 0.4, 1.2], [x, 1.7, 1.2], 0);
+    van.box(x, 1.02, 1.32, 0.03, 0.04, 0.14, C.ink, -1);
   }
-  trailer.box(4.95, 0.5, 0.15, 0.85, 0.42, 0.8, C.sofa);                        // old armchair
-  trailer.box(4.95, 0.92, -0.17, 0.85, 0.5, 0.18, C.sofa);
-  trailer.box(5.6, 0.5, 1.25, 0.6, 0.48, 0.55, C.kraft).box(5.55, 0.98, 1.22, 0.46, 0.36, 0.44, C.kraft);
-  trailer.box(4.8, 0.5, 1.45, 0.55, 0.36, 0.6, C.kraft);
-  trailer.with(m4.mul(m4.translation(5.2, 0.62, 1.95), m4.rotationZ(rad(90))), (p) => p.frustum(0, -0.75, 0, 0.14, 0.14, 1.5, 8, C.rug, 0));
-  trailer.with(m4.mul(m4.translation(5.78, 0.5, 0.3), m4.rotationZ(rad(14))), (p) => p.box(0, 0, 0, 0.14, 1.15, 0.95, C.trim));
-
-  /* ---- boxes and a hand truck on the porch -------------------------------- */
-  const moving = P('moving', { pivot: [0.2, 0.26, 2.2], intro: ['pop', 2.2], keys: ['moving'] });
-  const carton = (x, y, z, sx, sy, sz, r = 0) => moving.with(m4.mul(m4.translation(x, y, z), m4.rotationY(rad(r))), (p) => {
-    p.box(0, 0, 0, sx, sy, sz, C.kraft);
-    p.box(0, sy, 0, 0.07, 0.004, sz, C.tape, -1);
-  });
-  carton(0.25, 0.26, 2.2, 0.56, 0.42, 0.5, 6);
-  carton(0.27, 0.68, 2.2, 0.5, 0.38, 0.46, -8);
-  carton(-0.42, 0.26, 2.3, 0.44, 0.34, 0.42, 20);
-  moving.with(m4.mul(m4.translation(0.95, 0.05, 2.45), m4.rotationX(rad(-12))), (p) => {
-    p.box(-0.17, 0.1, 0, 0.035, 1.25, 0.035, C.red, 0).box(0.17, 0.1, 0, 0.035, 1.25, 0.035, C.red, 0);
-    p.box(0, 1.3, 0, 0.38, 0.035, 0.035, C.red, 0).box(0, 0.7, 0, 0.38, 0.035, 0.035, C.red, 0);
-    p.box(0, 0.08, 0.16, 0.4, 0.025, 0.3, C.steel, 0);
-  });
-  for (const x of [0.74, 1.16]) {
-    moving.with(m4.mul(m4.translation(x, 0.18, 2.36), m4.rotationZ(rad(90))), (p) => p.frustum(0, -0.03, 0, 0.13, 0.13, 0.06, 8, C.ink, 0));
+  van.box(5.2, 0.3, 4.03, 1.6, 0.14, 0.1, C.ink, 0).box(5.2, 0.3, 0.27, 1.6, 0.14, 0.1, C.ink, 0);
+  for (const x of [4.62, 5.78]) van.box(x, 0.62, 4.01, 0.2, 0.14, 0.03, C.lamp, 0);
+  for (const z of [0.95, 3.35]) {
+    for (const x of [4.46, 5.94]) {
+      van.with(m4.mul(m4.translation(x, 0.31, z), m4.rotationZ(rad(90))), (p) => {
+        p.frustum(0, -0.1, 0, 0.3, 0.3, 0.2, 12, C.ink, 0).frustum(0, -0.112, 0, 0.14, 0.14, 0.224, 8, C.steel, -1);
+      });
+    }
   }
+  for (const z of [0.7, 2.7]) van.box(5.2, 1.76, z, 1.5, 0.07, 0.06, C.ink, 0);   // roof rack and ladder
+  for (const x of [4.95, 5.35]) van.box(x, 1.85, 1.7, 0.05, 0.06, 2.7, C.orange, 0);
+  for (let z = 0.5; z < 3; z += 0.3) van.box(5.15, 1.86, z, 0.4, 0.035, 0.035, C.steel, 0);
 
   /* ---- trees, shrubs, mailbox ---------------------------------------------- */
   const tree = (p, x, z, s = 1, tw = 0) => {
@@ -392,24 +493,6 @@ export function buildScene() {
   shrubs.box(1.9, 0, 5.9, 0.1, 1.05, 0.1, C.woodDark);                          // mailbox
   shrubs.box(1.9, 1.05, 5.9, 0.22, 0.2, 0.46, C.ink);
   shrubs.box(2.02, 1.12, 5.78, 0.02, 0.16, 0.05, C.red, 0);
-
-  /* ---- yard cleanup: bagged leaves at the curb ------------------------------ */
-  const yard = P('yard', { pivot: [-4.9, 0, 4.7], intro: ['pop', 2.3], keys: ['yard'] });
-  yard.frustum(-4.7, 0, 3.55, 0.82, 0.5, 0.16, 9, 0xc9803a, -1);
-  yard.frustum(-4.64, 0.16, 3.52, 0.5, 0.16, 0.13, 7, C.autumn, -1, 0.5);
-  for (let i = 0; i < 9; i++) {
-    const a0 = (i / 9) * Math.PI * 2, a1 = ((i + 1) / 9) * Math.PI * 2;
-    yard.line([-4.7 + Math.cos(a0) * 0.82, 0.004, 3.55 + Math.sin(a0) * 0.82], [-4.7 + Math.cos(a1) * 0.82, 0.004, 3.55 + Math.sin(a1) * 0.82], 0);
-  }
-  [[-4.95, 5.05, 8], [-4.45, 5.3, -12], [-5.45, 5.4, 20]].forEach(([x, z, r]) =>
-    yard.with(m4.mul(m4.translation(x, 0, z), m4.rotationY(rad(r))), (p) => {
-      p.box(0, 0, 0, 0.36, 0.66, 0.36, C.kraft);
-      p.frustum(0, 0.66, 0, 0.2, 0.08, 0.1, 5, C.autumn, 0);
-    }));
-  yard.with(m4.mul(m4.translation(-3.95, 0.02, 4.1), m4.rotationY(rad(-32))), (p) => {
-    p.box(0, 0, 0, 1.5, 0.035, 0.035, C.woodDark, 0);
-    p.box(0.75, 0, 0, 0.04, 0.035, 0.46, C.steel, 0);
-  });
 
   /* ---- and because it's Huntsville: somebody's kid built a rocket ---------- */
   const rocket = P('rocket', { pivot: [-3.7, 0, -5.1], intro: ['drop', 2.5] });
