@@ -1,53 +1,7 @@
 # Next steps
 
-The site in this branch is finished and builds clean (`node build.js`, 39 pages).
-The work below was planned but not started, so none of it is in the code yet.
+The new service menu (section 1 of these notes) is built. What is left is below.
 Delete this file once it is done.
-
-## 1. Reshape the service menu
-
-Today the site has 16 service pages, about half of them outdoor and hauling work.
-The planned menu is 21 pages of mostly indoor fix-it work in seven groups:
-
-| Group | Page | Key | URL |
-|---|---|---|---|
-| Plumbing & bath | Bathroom Accessories | `bath` | `/services/bathroom-accessory-installation/` |
-| Plumbing & bath | Toilet Repair & Replacement | `toilet` | `/services/toilet-repair-replacement/` |
-| Plumbing & bath | Drain Clearing | `drain` | `/services/drain-clearing/` |
-| Plumbing & bath | Faucets & Shower Heads | `faucet` | `/services/faucet-replacement/` |
-| Plumbing & bath | Garbage Disposals | `disposal` | `/services/garbage-disposal-replacement/` |
-| Electrical & lighting | Ceiling Fans & Light Fixtures | `fixtures` | `/services/ceiling-fans-light-fixtures/` |
-| Electrical & lighting | Light Switches & Outlets | `outlets` | `/services/light-switch-outlet-replacement/` |
-| Doors & hardware | Doors, Knobs & Deadbolts | `door` | `/services/door-repair-installation/` |
-| Home safety | Smoke & Carbon Monoxide Alarms | `alarms` | `/services/smoke-detector-installation/` |
-| Smart home & mounts | Video Doorbells & Security Cameras | `doorbell` | `/services/doorbell-camera-installation/` |
-| Smart home & mounts | TV Mounting & Sound Bars | `tv` | `/services/tv-mounting/` |
-| Smart home & mounts | Smart Home Device Setup | `smart` | `/services/smart-home-installation/` |
-| Around the house | Picture & Mirror Hanging | `hang` | `/services/picture-hanging/` |
-| Around the house | Blinds & Curtains | `blinds` | `/services/blinds-curtain-installation/` |
-| Around the house | Furniture Assembly | `assembly` | `/services/furniture-assembly/` |
-| Around the house | Drywall Repair | `drywall` | `/services/drywall-repair/` |
-| Around the house | Closet & Garage Shelving | `shelving` | `/services/closet-garage-shelving/` |
-| Around the house | Caulking | `caulk` | `/services/caulking/` |
-| Around the house | Dryer Vent Cleaning | `dryer` | `/services/dryer-vent-cleaning/` |
-| Whole lists | Honey-Do Lists | `honeydo` | `/services/honey-do-list/` |
-| Whole lists | Commercial Handyman | `commercial` | `/services/commercial-handyman/` |
-
-Smaller jobs fold into those pages: cabinet knobs and pulls (doors), bulb changes on
-high ceilings (fans and fixtures), sound bars (TV mounting), floating shelves (picture
-hanging), curtain rods (blinds), smart locks and thermostats (smart home).
-
-Pages to switch off, or keep as optional extras: gutter cleaning, pressure washing,
-yard cleanup, fence repair, deck repair, junk removal, moving help and interior
-painting. The general plumbing and general repairs pages are replaced by the specific
-pages above.
-
-Files this touches:
-
-- `src/content/services.js` (the `ORDER` list and groups) and the `services-*.js` entries
-- `src/content/home.js`, `faqs.js`, `areas.js`, `guides.js`, `calendar.js` (they name and link the current services)
-- `assets/js/house/scene.js`: one `ANCHORS` entry per service key, plus new rooms and props (bathroom, laundry and dryer vent, closet shelving, smoke alarm, doorbell and camera)
-- `build.js` (the "Not offered" line in `llms.txt`) and `README.md`
 
 ## 2. Wording to change
 
@@ -78,8 +32,10 @@ Confirm with each board before launch.
 
 What follows from that:
 
-- The business needs the matching license for the electrical, lock and camera pages,
-  or those pages should come out of the menu.
+- The business holds none of these licenses today, so the matching pages and wording
+  are off. The switches are under `licensedWork` in `src/site.config.js`.
+- The plumbing board's FAQ also says removing a toilet breaks a trap seal, so toilet
+  replacement and garbage disposals are off as well.
 - The permits guide in `src/content/guides.js` currently gives fixture and fan swaps to
   an electrician "or a handyman where the board's rules allow". Rewrite it to match
   the notes above.

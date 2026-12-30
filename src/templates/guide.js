@@ -59,7 +59,7 @@ export function guidePage(ctx, g) {
   <aside class="guide__side">
     <div class="sidebox">
       <h2 class="side__h">Services in this guide</h2>
-      <ul class="sidebox__list">${g.related.map((k) => `<li><a href="${ctx.to(`/services/${byKey[k].slug}/`)}">${esc(byKey[k].short)} ${arrow}</a></li>`).join('')}</ul>
+      <ul class="sidebox__list">${g.related.filter((k) => byKey[k]).map((k) => `<li><a href="${ctx.to(`/services/${byKey[k].slug}/`)}">${esc(byKey[k].short)} ${arrow}</a></li>`).join('')}</ul>
     </div>
     <div class="sidebox sidebox--call">
       <h2 class="side__h">Rather hand it off?</h2>

@@ -21,7 +21,7 @@ export function aboutPage(ctx) {
     ${P.crumbs(ctx, trail)}
     <p class="kicker">About · ${esc(config.city)}, ${esc(config.stateName)}</p>
     <h1 class="phead__title">Small jobs, <span>taken seriously.</span></h1>
-    <p class="phead__lead">${esc(config.name)} does the work that falls between a contractor and a Saturday. A contractor wants a kitchen. You have a door that sticks, a gutter that overflows, a TV still in its box and a fence panel lying in the yard. That list is the whole business.</p>
+    <p class="phead__lead">${esc(config.name)} does the work that falls between a contractor and a Saturday. A contractor wants a kitchen. You have a door that sticks, a toilet that runs, a TV still in its box and a closet shelf lying on the floor. That list is the whole business.</p>
   </div>
 </header>
 <div class="wrap svc__grid svc__grid--about">
@@ -29,7 +29,7 @@ export function aboutPage(ctx) {
     ${story}
     <section class="block" aria-labelledby="what">
       <h2 class="block__h" id="what">What we do</h2>
-      <p>Repairs and odd jobs measured in hours, not weeks, on houses in ${esc(config.city)}, Madison and the rest of ${esc(config.county)}. That covers ${services.length} kinds of work, from <a href="${ctx.to('/services/gutter-cleaning/')}">gutter cleaning</a> and <a href="${ctx.to('/services/fence-repair/')}">fence repair</a> outside to <a href="${ctx.to('/services/drywall-repair/')}">drywall</a>, <a href="${ctx.to('/services/tv-mounting/')}">TV mounting</a> and <a href="${ctx.to('/services/furniture-assembly/')}">furniture assembly</a> inside. Most visits are a list: six or eight small things, done in one trip.</p>
+      <p>Repairs and odd jobs measured in hours, not weeks, on houses in ${esc(config.city)}, Madison and the rest of ${esc(config.county)}. That covers ${services.length} kinds of work, ${inline('from [faucets](/services/faucet-replacement/), [running toilets](/services/toilet-repair-replacement/) and [sticking doors](/services/door-repair-installation/) to [drywall](/services/drywall-repair/), [TV mounting](/services/tv-mounting/) and [furniture assembly](/services/furniture-assembly/)', ctx)}. Most visits are a list: six or eight small things, done in one trip.</p>
       <p>The houses here run from nineteenth-century homes in Twickenham to subdivisions that were pasture five years ago, and they do not fail the same way. Plaster cracks differently from drywall. A crawlspace freezes differently from a slab. Red clay moves everything a little every year. The <a href="${ctx.to('/service-areas/')}">service-area pages</a> and <a href="${ctx.to('/guides/')}">guides</a> on this site are where that local detail is written down.</p>
     </section>
     <section class="block" aria-labelledby="how">
@@ -45,7 +45,7 @@ export function aboutPage(ctx) {
     ${credentials}
     <section class="block" aria-labelledby="house">
       <h2 class="block__h" id="house">About the house on this site</h2>
-      <p>The model on the <a href="${ctx.to('/')}">home page</a> is not anyone’s address. It is a composite: a single-story house of the kind built all over Huntsville, with a gabled roof, a small front porch, a deck out back, a privacy fence and a slice of red clay underneath. Every numbered marker on it is a job we do. Lift the roof and the indoor ones appear. And yes, somebody’s kid built a model rocket in the backyard. This is Huntsville.</p>
+      <p>The model on the <a href="${ctx.to('/')}">home page</a> is not anyone’s address. It is a composite: a single-story house of the kind built all over Huntsville, with a gabled roof, a small front porch, a deck out back, a privacy fence and a slice of red clay underneath. Every numbered marker on it is a job we do. Most of them are indoors, so lift the roof. And yes, somebody’s kid built a model rocket in the backyard. This is Huntsville.</p>
     </section>
   </div>
   <aside class="svc__side">
@@ -96,7 +96,7 @@ export function faqPage(ctx) {
     ${P.faqList(ctx, g.items.map((x) => [x.q, x.a]))}
   </section>`).join('\n  ')}
   ${config.credentials.length ? `<section class="faqpage__group"><h2 class="sec__h">Credentials</h2>${P.faqList(ctx, [['What licenses and insurance do you carry?', `${config.credentials.join('. ')}.`]])}</section>` : ''}
-  <p class="aside-note">Service-specific questions, such as how high to mount a TV or when to clean gutters, are answered on each <a href="${ctx.to('/services/')}">service page</a>.</p>
+  <p class="aside-note">Service-specific questions, such as how high to mount a TV or how often to clean a dryer vent, are answered on each <a href="${ctx.to('/services/')}">service page</a>.</p>
 </div>
 ${P.ctaBand(ctx, { title: 'Still wondering?', accent: 'Just ask.' })}`;
   return page({
@@ -164,7 +164,7 @@ export function contactPage(ctx) {
 
 export function notFoundPage(ctx) {
   const { config, services } = ctx.site;
-  const picks = ['repairs', 'gutters', 'tv', 'drywall'].map((k) => services.find((s) => s.key === k));
+  const picks = ['honeydo', 'door', 'tv', 'drywall'].map((k) => services.find((s) => s.key === k)).filter(Boolean);
   const body = `<header class="phead phead--plain phead--404">
   <div class="wrap">
     <p class="kicker">Error 404 · Page not found</p>

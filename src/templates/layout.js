@@ -57,7 +57,7 @@ ${p.noindex ? '' : `<link rel="canonical" href="${ctx.url}">`}
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(config.name)}: a drawing of a small Huntsville house with repair jobs under way.">
+<meta property="og:image:alt" content="${esc(config.name)}: a drawing of a small Huntsville house with a work van in the driveway.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${ctx.to('/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${ctx.to('/favicon.ico')}" sizes="32x32">
@@ -157,7 +157,7 @@ function footer(ctx) {
   </div>
   <div class="wrap foot__base">
     <p>© ${ctx.site.year} ${esc(config.name)} · ${esc(config.city)}, ${esc(config.stateName)}</p>
-    <p>Small repairs and odd jobs only. Electrical wiring, gas, water heaters, roofing and locksmithing belong to Alabama’s licensed trades: <a href="${ctx.to('/guides/alabama-handyman-permits-licenses/')}">who does what</a>.</p>
+    <p>Small repairs and odd jobs only. Electrical wiring, gas, water heaters, roofing and locksmithing belong to other trades in Alabama: <a href="${ctx.to('/guides/alabama-handyman-permits-licenses/')}">who does what</a>.</p>
   </div>
 </footer>
 <div class="callbar">

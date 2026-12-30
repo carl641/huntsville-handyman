@@ -152,13 +152,19 @@ export function planner(ctx, { id = 'list', open = 2, tag = 'h3' } = {}) {
       return `<details class="pg"${isOpen ? ' open' : ''}>
       <summary><span class="pg__no" aria-hidden="true">${pad2(s.no)}</span><span class="pg__name">${esc(s.short)}</span><span class="pg__count" data-group-count="${s.key}" hidden></span><span class="pg__mark" aria-hidden="true"></span></summary>
       <ul class="tasks">${s.tasks.map((t, i) => `<li>${taskButton(s, i)}</li>`).join('')}</ul>
-      <p class="pg__more"><a href="${ctx.to(serviceUrl(s))}">About ${esc(s.short.toLowerCase().replace(/^tv /, 'TV '))} ${arrow}</a></p>
+      <p class="pg__more"><a href="${ctx.to(serviceUrl(s))}">About ${esc(s.short.toLowerCase().replace(/\btv\b/, 'TV').replace(/\bco\b/, 'CO'))} ${arrow}</a></p>
     </details>`;
     }).join('\n');
     return `<div class="planner__group"><p class="planner__label">${esc(g.label)}</p>${items}</div>`;
   });
-  // two columns of eight: outside + hauling, then inside + everything else
-  const half = Math.ceil(cols.length / 2);
+  // two columns, split between groups where the number of services comes out most even
+  const sizes = groups.map((g) => services.filter((s) => s.group === g.id).length);
+  const total = services.length;
+  let half = 1, best = Infinity, sum = 0;
+  sizes.forEach((size, i) => {
+    sum += size;
+    if (Math.abs(total - 2 * sum) < best) { best = Math.abs(total - 2 * sum); half = i + 1; }
+  });
   const columns = [cols.slice(0, half), cols.slice(half)].map((c) => `<div class="planner__col">${c.join('\n')}</div>`).join('\n');
   return `<div class="planner" data-planner>
   <div class="planner__pick">${columns}</div>
