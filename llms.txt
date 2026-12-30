@@ -1,0 +1,55 @@
+# Huntsville Handyman
+
+> Odd jobs & home repairs for the Rocket City. A handyman business serving Huntsville, Madison and Madison County, Alabama. Small repairs and odd jobs measured in hours, not weeks.
+
+- Phone (call or text): (256) 555-0142
+- Hours: Mon–Fri 7:30am–6pm and Sat 8am–2pm
+- Area: Huntsville, Madison and Madison County, AL
+- Contact is by phone or text message only.
+- Not offered: electrical wiring, gas, water heaters, HVAC, roofing, locksmithing, moving transport, or projects over Alabama's $10,000 home-builder threshold.
+
+## Services
+
+- [Gutter Cleaning](https://carl641.github.io/huntsville-handyman/services/gutter-cleaning/): Scooped, flushed and checked before the next downpour finds the clog for you.
+- [Door Repair & Trim](https://carl641.github.io/huntsville-handyman/services/door-repair/): Sticking doors, rotted jambs, drafty thresholds and the trim around them.
+- [Pressure Washing](https://carl641.github.io/huntsville-handyman/services/pressure-washing/): Driveways, siding, decks and patios, cleaned at the pressure each surface can take.
+- [Yard Cleanup](https://carl641.github.io/huntsville-handyman/services/yard-cleanup/): Leaves bagged, beds edged, shrubs trimmed, storm mess gone.
+- [Fence Repair](https://carl641.github.io/huntsville-handyman/services/fence-repair/): Leaning posts, blown-out panels and gates that drag, fixed before the dog finds the gap.
+- [Deck Repair & Staining](https://carl641.github.io/huntsville-handyman/services/deck-repair/): Soft boards, wobbly rails and gray, thirsty wood: repaired, tightened and sealed.
+- [Junk Removal & Hauling](https://carl641.github.io/huntsville-handyman/services/junk-removal/): Old sofas, garage piles, storm debris and the stuff the city truck won’t take.
+- [Moving Help & Heavy Lifting](https://carl641.github.io/huntsville-handyman/services/moving-help/): Muscle for load-ins, load-outs and getting the sofa up the stairs.
+- [TV Mounting](https://carl641.github.io/huntsville-handyman/services/tv-mounting/): On the studs, level, at a height your neck will thank you for, with the cables out of sight.
+- [Picture, Shelf & Curtain Hanging](https://carl641.github.io/huntsville-handyman/services/picture-hanging/): Gallery walls, heavy mirrors, floating shelves and curtain rods, level and anchored for the weight.
+- [Ceiling Fans & Light Fixtures](https://carl641.github.io/huntsville-handyman/services/ceiling-fans-light-fixtures/): Old fan out, new fan up, balanced and quiet. Swap-outs on the wiring that is already there.
+- [Minor Plumbing Repairs](https://carl641.github.io/huntsville-handyman/services/plumbing-repairs/): Dripping faucets, running toilets, slow drains and tired caulk. The fixture-level fixes.
+- [Drywall Repair](https://carl641.github.io/huntsville-handyman/services/drywall-repair/): Holes, cracks and ceiling stains patched, textured and painted so you can’t find the repair.
+- [Interior Painting](https://carl641.github.io/huntsville-handyman/services/interior-painting/): One room, one hallway or just the trim, with the patching and prep done first.
+- [Furniture Assembly](https://carl641.github.io/huntsville-handyman/services/furniture-assembly/): Flat-pack, desks, bunk beds, treadmills and playsets, built right and anchored to the wall.
+- [Home Repairs & Punch Lists](https://carl641.github.io/huntsville-handyman/services/home-repairs/): The whole list in one visit: loose rails, crooked cabinets, caulk, squeaks and everything nobody else wants.
+
+## Service areas
+
+- [Downtown, Twickenham & Old Town](https://carl641.github.io/huntsville-handyman/service-areas/downtown-twickenham-old-town/): Antebellum houses, Victorians and downtown lofts, repaired with a light hand.
+- [Five Points](https://carl641.github.io/huntsville-handyman/service-areas/five-points/): Bungalows, cottages and front porches from the 1890s on, kept in working order.
+- [Blossomwood & Monte Sano](https://carl641.github.io/huntsville-handyman/service-areas/blossomwood-monte-sano/): Mid-century ranches under big trees, and wooded lots up the mountain.
+- [Jones Valley](https://carl641.github.io/huntsville-handyman/service-areas/jones-valley/): Split-levels and ranches from the 1960s–80s, plus the newer streets built since.
+- [South Huntsville](https://carl641.github.io/huntsville-handyman/service-areas/south-huntsville/): Established subdivisions beside Redstone, where moves and punch lists never stop.
+- [Hampton Cove & Owens Cross Roads](https://carl641.github.io/huntsville-handyman/service-areas/hampton-cove-owens-cross-roads/): Two-story homes over the mountain, where the HOA has a say in the outside.
+- [West Huntsville & Lowe Mill](https://carl641.github.io/huntsville-handyman/service-areas/west-huntsville/): Mill-village cottages from 1900 and the mid-century streets around them.
+- [Research Park, Providence & MidCity](https://carl641.github.io/huntsville-handyman/service-areas/research-park-providence/): Apartments, townhomes and porch-front houses around Cummings Research Park.
+- [Madison](https://carl641.github.io/huntsville-handyman/service-areas/madison-al/): Subdivision homes from the 1980s to last month, in a city with its own rulebook.
+- [Harvest & Monrovia](https://carl641.github.io/huntsville-handyman/service-areas/harvest-monrovia/): Bigger lots and new subdivisions northwest of town, under county rules.
+- [Meridianville & Hazel Green](https://carl641.github.io/huntsville-handyman/service-areas/meridianville-hazel-green/): New subdivisions and older homesteads north of town, toward the Tennessee line.
+
+## Guides
+
+- [A Huntsville Home Maintenance Calendar](https://carl641.github.io/huntsville-handyman/guides/huntsville-home-maintenance-calendar/): What a North Alabama house needs each month, timed to pollen, storms, heat, leaf drop and freezes.
+- [Who Can Do What: Handyman Work, Permits and Licenses in Huntsville](https://carl641.github.io/huntsville-handyman/guides/alabama-handyman-permits-licenses/): Where handyman work ends and a licensed trade begins in Alabama, and when Huntsville wants a permit.
+- [Storm and Freeze Prep for North Alabama Homes](https://carl641.github.io/huntsville-handyman/guides/storm-freeze-prep-north-alabama/): Before-and-after checklists for both storm seasons and for the nights the pipes are at risk.
+- [New to Huntsville? A Move-In Punch List for Your House](https://carl641.github.io/huntsville-handyman/guides/new-to-huntsville-move-in-checklist/): What to check in your first week and first month, and the local quirks nobody mentions at closing.
+
+## More
+
+- [About](https://carl641.github.io/huntsville-handyman/about/)
+- [FAQ](https://carl641.github.io/huntsville-handyman/faq/)
+- [Contact and job-list builder](https://carl641.github.io/huntsville-handyman/contact/)
